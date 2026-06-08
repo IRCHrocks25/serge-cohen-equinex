@@ -1,0 +1,2677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>EQUINEX — Trail Tracking, Rider Safety, and Horse Care in One Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── BEACH PALETTE ──────────────────────────────────────────
+   #e5e5e7  pearl grey (lightest bg)
+   #cfb09b  warm sand (light accent bg)
+   #b69272  caramel tan (warm accent)
+   #003366  ocean navy mid (primary brand)
+   #002244  deep ocean navy (dark bg)
+   #35343a  charcoal (darkest text)
+──────────────────────────────────────────────────────────── */
+:root {
+  --bg:          #001a33;
+  --bg2:         #002244;
+  --bg3:         #002a55;
+  --bg-light:    #f4f2ee;
+  --bg-light2:   #ece8e1;
+  --ink:         #f0ece6;
+  --ink-dim:     #99bbdd;
+  --ink-mute:    #336699;
+  --ink-dark:    #001a33;
+  --ink-body:    #1a3a5a;
+  --accent:      #003366;
+  --accent2:     #004488;
+  --sand:        #cfb09b;
+  --sand-dark:   #b69272;
+  --sand-pale:   #ede0ce;
+  --charcoal:    #001122;
+  --line-d:      rgba(0,51,102,.25);
+  --line-d2:     rgba(0,51,102,.4);
+  --line-l:      rgba(0,26,51,.1);
+  --line-l2:     rgba(30,44,64,.18);
+}
+
+/* ── RESET ── */
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Barlow',sans-serif;font-weight:400;font-size:17px;line-height:1.7;background:var(--bg-light);color:var(--ink-dark);overflow-x:hidden;}
+::selection{background:var(--sand-dark);color:#fff;}
+img{display:block;max-width:100%;}
+
+/* ── TYPOGRAPHY ── */
+h1,h2,h3,h4,h5{font-family:'Bebas Neue',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.03em;line-height:.95;}
+.display{font-family:'Bebas Neue',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;line-height:.9;}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--sand-dark);font-weight:500;}
+.mono{font-family:'JetBrains Mono',monospace;}
+
+/* ── SIDE RAIL ── */
+.rail{position:fixed;left:0;top:0;bottom:0;width:56px;background:rgba(0,26,51,.94);backdrop-filter:blur(16px);border-right:1px solid var(--line-d);z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:24px 0;}
+.rail-logo{width:34px;height:34px;border:1.5px solid var(--sand-dark);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--sand-dark);font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:.06em;}
+.rail-dots{display:flex;flex-direction:column;gap:10px;align-items:center;}
+.rail-dot{width:5px;height:5px;border-radius:50%;background:rgba(207,176,155,.3);transition:all .3s;cursor:pointer;}
+.rail-dot.active{background:var(--sand-dark);transform:scale(1.5);box-shadow:0 0 8px rgba(182,146,114,.5);}
+.rail-scroll{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(207,176,155,.4);writing-mode:vertical-rl;transform:rotate(180deg);}
+
+/* ── NAV ── */
+.nav-wrapper{margin-left:56px;position:sticky;top:0;z-index:150;}
+.nav{padding:16px 60px;display:flex;justify-content:space-between;align-items:center;background:#fff;border-bottom:1px solid rgba(0,51,102,.1);transition:box-shadow .4s;}
+.nav.scrolled{box-shadow:0 2px 24px rgba(0,51,102,.1);border-bottom:1px solid rgba(0,51,102,.12);}
+/* ── LOGO ── */
+.logo-nav img { height: 44px; width: auto; display: block; transition: opacity .3s; }
+.logo-nav img:hover { opacity: .85; }
+.logo-footer img { height: 52px; width: auto; display: block; }
+
+.nav-brand{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.1em;color:var(--ink-dark);}
+.nav-brand span{color:var(--accent);}
+.nav-links{display:flex;gap:32px;}
+.nav-links a{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-body);text-decoration:none;transition:color .3s;}
+.nav-links a:hover{color:var(--accent);}
+.nav-cta{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;padding:13px 26px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;text-decoration:none;transition:all .3s;border:none;cursor:pointer;}
+.nav-cta:hover{background:#004488;color:#fff;}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:12px;padding:18px 38px;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;text-decoration:none;cursor:pointer;border:none;transition:all .35s;position:relative;overflow:hidden;}
+.btn svg{width:16px;height:16px;transition:transform .3s;flex-shrink:0;}
+.btn:hover svg{transform:translateX(4px);}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-primary::before{content:"";position:absolute;inset:0;background:var(--accent2);transform:translateY(100%);transition:transform .4s cubic-bezier(.4,0,.2,1);}
+.btn-primary span,.btn-primary svg{position:relative;z-index:2;}
+.btn-primary:hover::before{transform:translateY(0);}
+.btn-primary:hover{color:#fff;}
+.btn-ghost{background:transparent;color:var(--ink-dark);border:1px solid var(--line-l2);}
+.btn-ghost:hover{background:rgba(50,75,105,.06);border-color:var(--accent);}
+.btn-ghost-light{background:transparent;color:var(--ink);border:1px solid var(--line-d2);}
+.btn-ghost-light:hover{background:rgba(255,255,255,.07);border-color:var(--sand);}
+.btn-sand{background:var(--sand-dark);color:#fff;}
+.btn-sand::before{content:"";position:absolute;inset:0;background:var(--sand);transform:translateY(100%);transition:transform .4s cubic-bezier(.4,0,.2,1);}
+.btn-sand span,.btn-sand svg{position:relative;z-index:2;}
+.btn-sand:hover::before{transform:translateY(0);}
+.btn-sand:hover{color:var(--ink-dark);}
+.btn-outline-sand{background:transparent;color:var(--sand-dark);border:1.5px solid var(--sand-dark);}
+.btn-outline-sand:hover{background:var(--sand-dark);color:#fff;}
+
+/* ── SECTION ── */
+.section{padding:120px 0;margin-left:56px;position:relative;}
+.sec-inner{max-width:1380px;margin:0 auto;padding:0 64px;}
+
+/* ── FADE IN ── */
+[data-f]{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.4,0,.2,1),transform .9s cubic-bezier(.4,0,.2,1);}
+[data-f].in{opacity:1;transform:translateY(0);}
+
+/* ════════════════════════════════════════════════════════
+   01  HERO  — deep ocean navy
+════════════════════════════════════════════════════════ */
+.hero{
+  min-height:100vh;margin-left:56px;display:flex;align-items:center;
+  background:
+    linear-gradient(to right, rgba(0,26,51,.88) 0%, rgba(0,26,51,.72) 45%, rgba(0,26,51,.1) 70%, transparent 100%),
+    url('https://res.cloudinary.com/dcuswyfur/image/upload/v1780067269/ChatGPT_Image_29_May_2026_18_04_45_2_kvxsog.png') center top / cover no-repeat;
+  position:relative;overflow:hidden;
+}
+.hero-grain{display:none;}
+.hero-inner{max-width:1440px;margin:0 auto;padding:80px 64px 80px;width:100%;display:block;position:relative;z-index:3;}
+.hero-label{display:flex;align-items:center;gap:16px;margin-bottom:32px;}
+.hero-accent-line{width:56px;height:2px;background:var(--sand-dark);}
+.hero-title{font-size:clamp(50px,7.2vw,112px);margin-bottom:24px;max-width:900px;white-space:nowrap;}
+.hero-title .t1{color:var(--ink);display:block;white-space:nowrap;}
+.hero-title .t2{color:var(--sand);display:block;margin-top:-8px;white-space:nowrap;}
+.hero-sub{font-size:19px;line-height:1.7;color:rgba(255,255,255,.85);max-width:480px;margin-bottom:48px;padding-left:22px;border-left:2px solid rgba(182,146,114,.6);}
+.hero-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+.hero-profile{display:flex;align-items:center;gap:16px;margin-top:48px;padding-top:28px;border-top:1px solid rgba(255,255,255,.15);}
+.hero-avatar{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,rgba(0,51,102,.55),rgba(0,26,51,.9));border:2px solid var(--sand-dark);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--sand);flex-shrink:0;}
+.hero-profile-name{font-family:'Barlow',sans-serif;font-weight:600;font-size:17px;color:#fff;}
+.hero-profile-role{font-family:'Barlow',sans-serif;font-size:14px;color:rgba(255,255,255,.65);line-height:1.55;margin-top:3px;}
+
+/* hero visual — transparent so bg photo shows */
+.hero-visual{position:relative;}
+.hero-map{width:100%;aspect-ratio:1/1;background:transparent;border:none;border-radius:3px;position:relative;overflow:hidden;}
+.map-svg{width:100%;height:100%;}
+.hfloat{position:absolute;background:rgba(0,17,34,.82);backdrop-filter:blur(12px);border:1px solid rgba(182,146,114,.4);padding:12px 16px;border-radius:3px;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.08em;color:rgba(207,176,155,.9);display:flex;align-items:center;gap:10px;z-index:5;animation:floatY 4s ease-in-out infinite;}
+.hfloat .pulse{width:7px;height:7px;background:var(--sand-dark);border-radius:50%;box-shadow:0 0 10px rgba(182,146,114,.7);animation:blink 2s ease-in-out infinite;flex-shrink:0;}
+.hfloat .lv{color:#fff;font-weight:600;margin-left:4px;}
+.hfloat .lv span{color:var(--sand);}
+.hf1{top:10%;right:-28px;animation-delay:0s;}
+.hf2{top:46%;right:-36px;animation-delay:1.4s;}
+.hf3{bottom:14%;right:-22px;animation-delay:2.8s;}
+@keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.3;transform:scale(1.5);}}
+
+/* ════════════════════════════════════════════════════════
+   02  CREDIBILITY  — warm pearl light
+════════════════════════════════════════════════════════ */
+.cred{background:var(--bg-light);border-top:1px solid var(--line-l);border-bottom:1px solid var(--line-l);}
+.cred-wrap{max-width:1180px;margin:0 auto;padding:120px 64px;}
+
+/* Centered intro */
+.cred-intro{text-align:center;max-width:780px;margin:0 auto 80px;}
+.cred-intro .eyebrow{display:block;margin-bottom:18px;}
+.cred-intro h2{font-size:clamp(42px,5vw,72px);color:var(--ink-dark);margin-bottom:28px;line-height:1;}
+.cred-intro h2 em{color:var(--accent);font-style:normal;}
+.cred-lead{font-size:19px;line-height:1.8;color:var(--ink-body);}
+.cred-lead strong{color:var(--ink-dark);font-weight:700;}
+.cred-lead em{color:var(--accent);font-style:italic;}
+
+/* Dual worlds */
+.cred-duo{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  gap:0;
+  align-items:stretch;
+  margin-bottom:56px;
+}
+.cred-world{
+  background:#fff;
+  border:1px solid rgba(182,146,114,.25);
+  border-radius:8px;
+  padding:48px 44px;
+  transition:transform .4s,box-shadow .4s;
+}
+.cred-world:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,51,102,.1);}
+
+.cred-world-top{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:28px;padding-bottom:28px;
+  border-bottom:1px solid rgba(182,146,114,.22);
+}
+.cred-world-icon{
+  width:56px;height:56px;border-radius:50%;
+  background:rgba(0,51,102,.07);border:1px solid rgba(0,51,102,.16);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.cred-world-icon svg{width:26px;height:26px;color:var(--accent);}
+.cred-world-stat{display:flex;align-items:baseline;gap:8px;}
+.cred-stat-num{
+  font-family:'Bebas Neue',sans-serif;font-size:76px;line-height:.8;
+  color:var(--accent);letter-spacing:-.02em;
+}
+.cred-stat-unit{
+  font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--sand-dark);
+}
+.cred-world h3{font-size:clamp(28px,3vw,38px);color:var(--ink-dark);margin-bottom:8px;letter-spacing:.02em;}
+.cred-world-sub{font-family:'Barlow',sans-serif;font-style:italic;font-size:17px;color:var(--sand-dark);margin-bottom:28px;}
+.cred-world-list{list-style:none;display:flex;flex-direction:column;gap:16px;}
+.cred-world-list li{
+  font-size:16px;line-height:1.6;color:var(--ink-body);
+  display:flex;gap:14px;align-items:flex-start;
+}
+.cw-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--sand-dark);
+  flex-shrink:0;margin-top:9px;box-shadow:0 0 0 4px rgba(182,146,114,.14);
+}
+
+/* Center divider */
+.cred-divider{
+  display:flex;align-items:center;justify-content:center;
+  padding:0 32px;position:relative;
+}
+.cred-divider span{
+  width:64px;height:64px;border-radius:50%;
+  background:var(--accent);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;font-size:30px;
+  box-shadow:0 8px 28px rgba(0,51,102,.28);
+  z-index:2;
+}
+
+/* CTA row */
+.cred-cta-row{text-align:center;}
+
+@media(max-width:900px){
+  .cred-duo{grid-template-columns:1fr;gap:0;}
+  .cred-divider{padding:24px 0;}
+  .cred-divider::before{content:"";position:absolute;}
+}
+
+/* ════════════════════════════════════════════════════════
+   03  WORRY  — dark navy
+════════════════════════════════════════════════════════ */
+.worry{
+  background:
+    linear-gradient(rgba(0,17,34,.75), rgba(0,17,34,.75)),
+    url('https://res.cloudinary.com/dcuswyfur/image/upload/v1780270980/grunge-style-old-paper-background_1_rz3cig.png') center center / cover no-repeat;
+  position:relative;
+}
+.worry-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(182,146,114,.12) 0%,transparent 65%);pointer-events:none;}
+.worry-inner{max-width:1380px;margin:0 auto;padding:120px 64px;position:relative;z-index:2;}
+.worry-header{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-bottom:80px;}
+.worry-header h2{font-size:clamp(48px,5.5vw,82px);color:#fff;}
+.worry-header h2 em{color:var(--sand);font-style:normal;}
+.worry-header .eyebrow{color:var(--sand);}
+.worry-intro{font-size:18px;line-height:1.7;color:rgba(255,255,255,.85);align-self:end;}
+.worry-body{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.worry-qs{border-left:2px solid var(--sand);padding-left:32px;}
+.worry-qs-label{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--sand);margin-bottom:20px;}
+.worry-qs p{font-family:'Barlow',sans-serif;font-size:19px;font-style:italic;font-weight:500;color:rgba(255,255,255,.92);line-height:1.5;margin-bottom:6px;}
+.worry-note{margin-top:20px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--sand);letter-spacing:.1em;font-style:normal;}
+.worry-card{background:rgba(0,17,34,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);padding:44px;position:relative;box-shadow:0 4px 24px rgba(0,0,0,.25);}
+.worry-card::before{content:"";position:absolute;top:0;left:0;width:48px;height:2px;background:var(--sand);}
+.worry-card h4{font-size:clamp(22px,2.5vw,32px);color:#fff;margin-bottom:18px;}
+.worry-card p{font-size:17px;line-height:1.75;color:rgba(255,255,255,.85);margin-bottom:24px;}
+
+/* ════════════════════════════════════════════════════════
+   04  FALL DETECTION  — warm sand light
+════════════════════════════════════════════════════════ */
+.fall{background:var(--bg-light2);border-top:1px solid var(--line-l);border-bottom:1px solid var(--line-l);}
+.fall-inner{max-width:1380px;margin:0 auto;padding:120px 64px;}
+.fall-header{margin-bottom:72px;}
+.fall-header h2{font-size:clamp(44px,5vw,72px);color:var(--ink-dark);margin:16px 0 24px;}
+.fall-header h2 em{color:var(--accent);font-style:normal;}
+.fall-header .sub{font-size:18px;color:var(--ink-body);line-height:1.65;max-width:600px;}
+.fall-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:80px;align-items:start;}
+.fall-steps{display:flex;flex-direction:column;}
+.fall-step{padding:32px 0;border-bottom:1px solid rgba(182,146,114,.22);display:grid;grid-template-columns:80px 1fr;gap:24px;align-items:start;}
+.fall-step:first-child{padding-top:0;}
+.fall-step-num{font-family:'Bebas Neue',sans-serif;font-size:52px;color:rgba(182,146,114,.28);letter-spacing:-.01em;padding-top:4px;}
+.fall-step h4{font-size:22px;color:var(--ink-dark);margin-bottom:12px;}
+.fall-step p{font-size:16px;line-height:1.75;color:var(--ink-body);}
+.fall-side{display:flex;flex-direction:column;gap:24px;}
+.fall-panel{background:var(--bg-light);border:1px solid rgba(182,146,114,.28);padding:32px;box-shadow:0 2px 20px rgba(0,26,51,.06);}
+.fall-panel h4{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--sand-dark);margin-bottom:16px;}
+.fall-panel p{font-size:16px;line-height:1.75;color:var(--ink-body);}
+.fall-panel.hi{background:linear-gradient(135deg,rgba(50,75,105,.07),rgba(50,75,105,.03));border-color:rgba(0,51,102,.25);}
+.fail-list{list-style:none;margin-top:14px;}
+.fail-list li{font-size:16px;color:var(--ink-body);padding:9px 0;border-bottom:1px dashed rgba(182,146,114,.2);display:flex;gap:10px;}
+.fail-list li::before{content:"×";color:#9e3030;font-weight:700;flex-shrink:0;}
+.sand-note{margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);letter-spacing:.08em;}
+
+/* ════════════════════════════════════════════════════════
+   05  TRACKING  — dark navy
+════════════════════════════════════════════════════════ */
+.track{background:var(--bg-light);border-top:1px solid var(--line-l);border-bottom:1px solid var(--line-l);}
+.track-inner{max-width:1380px;margin:0 auto;padding:120px 64px;}
+.track-hdr{margin-bottom:72px;}
+.track-hdr .eyebrow{color:var(--sand-dark);}
+.track-hdr h2{font-size:clamp(44px,5vw,72px);color:var(--ink-dark);margin:16px 0 24px;}
+.track-hdr h2 em{color:var(--accent);font-style:normal;}
+.track-hdr .sub{font-size:18px;color:var(--ink-body);line-height:1.65;max-width:560px;}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(182,146,114,.2);border:1px solid rgba(182,146,114,.22);margin-bottom:48px;}
+.feat-card{background:#fff;padding:40px 32px;transition:all .35s;position:relative;overflow:hidden;}
+.feat-card::after{content:"";position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--accent);transition:width .5s;}
+.feat-card:hover{background:var(--bg-light);box-shadow:0 4px 24px rgba(0,51,102,.07);}
+.feat-card:hover::after{width:100%;}
+.feat-icon{width:52px;height:52px;border:1px solid rgba(0,51,102,.2);border-radius:3px;display:flex;align-items:center;justify-content:center;color:var(--accent);margin-bottom:24px;background:rgba(0,51,102,.06);transition:all .35s;}
+.feat-icon svg{width:24px;height:24px;color:var(--accent);}
+.feat-card:hover .feat-icon{background:rgba(0,51,102,.12);border-color:var(--accent);}
+.feat-card h4{font-size:22px;color:var(--ink-dark);margin-bottom:14px;}
+.feat-card p{font-size:16px;line-height:1.7;color:var(--ink-body);}
+
+/* ════════════════════════════════════════════════════════
+   06  GROUPS  — warm pearl light
+════════════════════════════════════════════════════════ */
+.groups{background:var(--bg-light);border-top:1px solid var(--line-l);border-bottom:1px solid var(--line-l);}
+.groups-inner{max-width:1380px;margin:0 auto;padding:120px 64px;}
+.groups-hdr{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:72px;}
+.groups-hdr h2{font-size:clamp(44px,5vw,72px);color:var(--ink-dark);}
+.groups-hdr h2 em{color:var(--accent);font-style:normal;display:block;}
+.groups-hdr .sub{font-size:17px;line-height:1.75;color:var(--ink-body);}
+.groups-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+.group-card{background:#fff;border:1px solid rgba(182,146,114,.25);padding:44px;transition:all .35s;position:relative;overflow:hidden;box-shadow:0 2px 16px rgba(0,26,51,.05);min-height:340px;}
+.group-card::before{content:"";position:absolute;top:0;left:0;width:0;height:3px;background:var(--sand-dark);transition:width .5s;z-index:3;}
+.group-card:hover::before{width:100%;}
+.group-card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(0,26,51,.1);}
+.gc-num{font-family:'Bebas Neue',sans-serif;font-size:68px;color:rgba(182,146,114,.2);letter-spacing:-.02em;line-height:1;margin-bottom:14px;}
+.group-card h4{font-size:24px;color:var(--ink-dark);margin-bottom:14px;}
+.group-card p{font-size:16px;line-height:1.75;color:var(--ink-body);}
+
+/* Image card variant */
+.group-card-img{background-size:cover !important;background-position:center !important;border:none;padding:0;}
+.gc-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,17,34,.84) 0%,rgba(0,17,34,.52) 55%,rgba(0,17,34,.28) 100%);transition:background .4s;z-index:1;}
+.group-card-img:hover .gc-overlay{background:linear-gradient(to top,rgba(0,17,34,.92) 0%,rgba(0,17,34,.64) 55%,rgba(0,17,34,.38) 100%);}
+.gc-content{position:relative;z-index:2;padding:36px 40px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;}
+.group-card-img .gc-num{color:rgba(255,255,255,.22);}
+.group-card-img h4{color:#fff;}
+.group-card-img p{color:rgba(255,255,255,.85);}
+.group-card-img::before{background:var(--sand);}
+
+/* ════════════════════════════════════════════════════════
+   07  NUMBERS  — dark navy
+════════════════════════════════════════════════════════ */
+.numbers{
+  background:
+    linear-gradient(rgba(0,17,34,.78), rgba(0,17,34,.78)),
+    url('https://res.cloudinary.com/dcuswyfur/image/upload/v1780270980/grunge-style-old-paper-background_1_rz3cig.png') center center / cover no-repeat;
+}
+.numbers-inner{max-width:1380px;margin:0 auto;padding:120px 64px;text-align:center;}
+.numbers-hdr{margin-bottom:80px;}
+.numbers-hdr .eyebrow{color:var(--sand);display:block;margin-bottom:18px;}
+.numbers-hdr h2{font-size:clamp(44px,5vw,72px);color:#fff;margin:16px 0;}
+.numbers-hdr h2 em{color:var(--sand);font-style:normal;}
+
+/* Stats — no boxes, clean centered numbers */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:60px;background:transparent;border:none;margin-bottom:96px;padding:0;position:relative;}
+.stats-row::before, .stats-row::after{content:"";position:absolute;top:14%;bottom:14%;width:1px;background:rgba(255,255,255,.14);}
+.stats-row::before{left:33.33%;}
+.stats-row::after{left:66.66%;}
+.stat-box{background:transparent;padding:0;display:flex;flex-direction:column;align-items:center;text-align:center;}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:clamp(72px,9vw,128px);color:#fff;line-height:1;letter-spacing:-.02em;margin-bottom:18px;}
+.stat-num sup{color:var(--sand);font-size:44%;margin-left:4px;font-family:'Bebas Neue',sans-serif;}
+.stat-label{font-size:16px;color:rgba(255,255,255,.78);line-height:1.6;max-width:280px;margin:0 auto;}
+
+/* Bullets — centered grid */
+.nbullets{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:left;}
+.nbullet{background:rgba(0,40,90,.42);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.1);padding:26px;display:flex;gap:14px;align-items:flex-start;border-radius:4px;transition:all .3s;}
+.nbullet:hover{background:rgba(0,51,115,.55);border-color:rgba(182,146,114,.4);}
+.nbullet-dot{width:9px;height:9px;background:var(--sand);border-radius:50%;flex-shrink:0;margin-top:7px;box-shadow:0 0 10px rgba(207,176,155,.5);}
+.nbullet p{font-size:16px;line-height:1.6;color:rgba(255,255,255,.85);}
+
+/* ════════════════════════════════════════════════════════
+   08  HORSE CARE  — warm sand light
+════════════════════════════════════════════════════════ */
+.care{background:var(--bg-light2);border-top:1px solid var(--line-l);border-bottom:1px solid var(--line-l);}
+.care-inner{max-width:1380px;margin:0 auto;padding:120px 64px;}
+/* ════════════════════════════════════════════════════════
+   08  HORSE CARE  — two-column with collapsible accordion
+════════════════════════════════════════════════════════ */
+.care{background:var(--bg-light2);border-top:1px solid var(--line-l);border-bottom:1px solid var(--line-l);}
+.care-inner{max-width:1380px;margin:0 auto;padding:120px 64px;}
+
+.care-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:80px;align-items:start;}
+
+/* LEFT — sticky text */
+.care-left{position:sticky;top:120px;}
+.care-left h2{font-size:clamp(44px,5vw,72px);color:var(--ink-dark);margin:18px 0 28px;}
+.care-left h2 em{color:var(--accent);font-style:normal;display:block;}
+.care-lead p{font-size:17px;line-height:1.8;color:var(--ink-body);margin-bottom:16px;}
+.care-cta{margin-top:32px;}
+
+/* RIGHT — accordion */
+.care-acc{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(182,146,114,.25);border-radius:6px;overflow:hidden;box-shadow:0 4px 32px rgba(0,26,51,.05);}
+.care-acc-item{border-bottom:1px solid rgba(182,146,114,.18);transition:background .25s;}
+.care-acc-item:last-child{border-bottom:none;}
+.care-acc-item.open{background:var(--bg-light);}
+
+.care-acc-trigger{
+  width:100%;display:grid;grid-template-columns:48px 1fr auto;gap:18px;align-items:center;
+  padding:22px 28px;background:none;border:none;cursor:pointer;text-align:left;transition:background .25s;
+}
+.care-acc-trigger:hover{background:rgba(0,51,102,.04);}
+.care-acc-item.open .care-acc-trigger{background:transparent;}
+
+.care-acc-icon{
+  width:42px;height:42px;border-radius:50%;background:rgba(0,51,102,.08);
+  border:1px solid rgba(0,51,102,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .35s;
+}
+.care-acc-icon svg{width:18px;height:18px;color:var(--accent);}
+.care-acc-item.open .care-acc-icon{background:var(--accent);border-color:var(--accent);}
+.care-acc-item.open .care-acc-icon svg{color:#fff;}
+
+.care-acc-text{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.care-acc-tag{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--sand-dark);font-weight:600;}
+.care-acc-title{font-family:'Bebas Neue',sans-serif;font-size:23px;letter-spacing:.04em;color:var(--ink-dark);line-height:1.1;}
+.care-acc-item.open .care-acc-title{color:var(--accent);}
+
+.care-acc-chev{
+  width:30px;height:30px;border:1.5px solid rgba(0,51,102,.2);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .35s;
+}
+.care-acc-chev svg{width:14px;height:14px;color:var(--accent);transition:transform .35s cubic-bezier(.4,0,.2,1);}
+.care-acc-item.open .care-acc-chev{background:var(--accent);border-color:var(--accent);}
+.care-acc-item.open .care-acc-chev svg{color:#fff;transform:rotate(180deg);}
+
+.care-acc-body{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1),padding .35s;padding:0 28px 0 94px;}
+.care-acc-item.open .care-acc-body{max-height:400px;padding:0 28px 26px 94px;}
+.care-acc-body p{font-size:16px;line-height:1.8;color:var(--ink-body);border-left:2px solid var(--sand-dark);padding-left:20px;}
+
+@media(max-width:1000px){
+  .care-layout{grid-template-columns:1fr;gap:48px;}
+  .care-left{position:static;}
+  .care-acc-trigger{grid-template-columns:42px 1fr auto;padding:20px 22px;}
+  .care-acc-body,.care-acc-item.open .care-acc-body{padding-left:22px;padding-right:22px;}
+}
+
+/* ════════════════════════════════════════════════════════
+   09  HOW IT WORKS  — dark navy
+════════════════════════════════════════════════════════ */
+.how{
+  background:
+    linear-gradient(rgba(0,17,34,.65), rgba(0,17,34,.65)),
+    url('https://res.cloudinary.com/dcuswyfur/image/upload/v1780271441/beautiful-dark-brown-horse-standing-foggy-field-with-sun-rising-background_xrqvgw.jpg') center center / cover no-repeat;
+}
+.how-hdr .eyebrow{color:rgba(255,255,255,.75);}
+.how-hdr h2{color:#fff;}
+.how-hdr h2 em{color:#fff;}
+.how-hdr p{color:rgba(255,255,255,.85);}
+.how-inner{max-width:1380px;margin:0 auto;padding:120px 64px;}
+.how-hdr{text-align:center;margin-bottom:80px;}
+.how-hdr h2{font-size:clamp(44px,5vw,72px);margin:16px 0 24px;}
+.how-hdr p{font-size:18px;line-height:1.65;max-width:540px;margin:0 auto;}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:transparent;border:none;}
+.step{
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:12px;
+  padding:40px 32px;
+  position:relative;overflow:hidden;
+  transition:background .4s, border-color .4s, transform .4s, box-shadow .4s;
+}
+.step:hover{
+  background:rgba(255,255,255,.14);
+  border-color:rgba(255,255,255,.32);
+  transform:translateY(-4px);
+  box-shadow:0 24px 48px rgba(0,0,0,.3);
+}
+.step-num-abs{position:absolute;top:20px;right:20px;font-family:'JetBrains Mono',monospace;font-size:12px;color:rgba(255,255,255,.5);letter-spacing:.15em;}
+.step-kw{font-family:'Bebas Neue',sans-serif;font-size:68px;color:rgba(255,255,255,.1);line-height:.88;letter-spacing:.02em;margin-bottom:20px;display:block;}
+.step-label{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:14px;display:block;}
+.step h4{font-size:21px;color:#fff;margin-bottom:14px;line-height:1.1;}
+.step p{font-size:15px;line-height:1.75;color:rgba(255,255,255,.82);}
+
+/* ════════════════════════════════════════════════════════
+   10  ABOUT SERGE  — warm pearl light
+════════════════════════════════════════════════════════ */
+.serge{background:var(--bg-light);border-top:1px solid var(--line-l);border-bottom:1px solid var(--line-l);position:relative;overflow:hidden;}
+.serge-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:500px;background:radial-gradient(ellipse,rgba(182,146,114,.1) 0%,transparent 65%);pointer-events:none;}
+.serge-inner{max-width:1380px;margin:0 auto;padding:120px 64px;display:grid;grid-template-columns:1fr 1.4fr;gap:120px;align-items:start;position:relative;z-index:2;}
+.serge-label{font-family:'Bebas Neue',sans-serif;font-size:clamp(96px,13vw,190px);line-height:.85;letter-spacing:-.03em;color:rgba(182,146,114,.1);}
+.serge-portrait{width:100%;max-width:640px;aspect-ratio:3/4;background:linear-gradient(180deg,#002244 0%,#001122 100%);border:1px solid rgba(0,51,102,.45);overflow:hidden;display:flex;align-items:flex-end;justify-content:center;position:relative;margin-top:32px;}
+.serge-name-plate{position:absolute;bottom:0;left:0;right:0;background:rgba(0,17,34,.93);backdrop-filter:blur(8px);border-top:1px solid rgba(0,51,102,.45);padding:20px 24px;}
+.serge-pname{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--ink);letter-spacing:.04em;}
+.serge-prole{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--sand-dark);letter-spacing:.18em;text-transform:uppercase;margin-top:4px;}
+.serge-right h2{font-size:clamp(40px,4vw,58px);color:var(--ink-dark);margin:0 0 28px;}
+.serge-right h2 em{color:var(--accent);font-style:normal;display:block;}
+.serge-right p{font-size:17px;line-height:1.8;color:var(--ink-body);margin-bottom:22px;}
+.serge-philosophy{font-family:'Barlow',sans-serif;font-size:20px;font-style:italic;color:var(--accent);margin:8px 0 24px;}
+.serge-quote{border-left:2px solid var(--sand-dark);padding-left:28px;margin:32px 0;}
+.serge-quote q{font-family:'Barlow',sans-serif;font-size:20px;font-style:italic;font-weight:600;line-height:1.45;color:var(--ink-dark);display:block;margin-bottom:12px;}
+.serge-quote cite{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--sand-dark);letter-spacing:.18em;}
+
+/* ════════════════════════════════════════════════════════
+   11  PRICING  — dark navy
+════════════════════════════════════════════════════════ */
+.pricing{background:var(--bg);}
+.pricing-inner{max-width:1380px;margin:0 auto;padding:120px 64px;}
+.pricing-hdr{text-align:center;margin-bottom:16px;}
+.pricing-hdr h2{font-size:clamp(44px,5vw,72px);color:var(--ink);margin:16px 0;}
+.pricing-hdr h2 em{color:var(--sand);font-style:normal;}
+.pricing-note{text-align:center;font-family:'JetBrains Mono',monospace;font-size:14px;color:rgba(207,176,155,.7);letter-spacing:.1em;margin-bottom:60px;line-height:1.8;}
+.pricing-note strong{color:var(--ink);}
+.plans-wrap{display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:start;margin-bottom:60px;}
+.plan-info h3{font-size:clamp(30px,3vw,46px);color:var(--ink);margin-bottom:20px;}
+.plan-info h3 em{color:var(--sand);font-style:normal;display:block;}
+.plan-info p{font-size:17px;line-height:1.75;color:rgba(207,176,155,.8);margin-bottom:32px;}
+.inc-label{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(207,176,155,.45);margin-bottom:18px;}
+.inc-grid{display:grid;grid-template-columns:1fr 1fr;background:rgba(0,51,102,.22);border:1px solid rgba(0,51,102,.22);}
+.inc-item{background:var(--bg2);padding:20px 22px;font-size:16px;line-height:1.55;color:rgba(207,176,155,.8);display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid rgba(0,51,102,.22);transition:background .3s;}
+.inc-item:hover{background:var(--bg3);color:var(--ink);}
+.inc-item::before{content:"+";color:var(--sand-dark);font-family:'JetBrains Mono',monospace;font-weight:700;flex-shrink:0;}
+
+/* ════════════════════════════════════════════════════════
+   12  FREE TRIAL  — warm sand light
+════════════════════════════════════════════════════════ */
+.trial{background:var(--bg-light2);border-top:1px solid var(--line-l);border-bottom:1px solid var(--line-l);}
+.trial-inner{max-width:1380px;margin:0 auto;padding:120px 64px;display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:start;}
+.trial-left h2{font-size:clamp(44px,5vw,72px);color:var(--ink-dark);margin:16px 0 24px;}
+.trial-left h2 em{color:var(--accent);font-style:normal;display:block;}
+.trial-left p{font-size:17px;line-height:1.75;color:var(--ink-body);margin-bottom:32px;}
+.trial-detail{font-family:'JetBrains Mono',monospace;font-size:14px;color:rgba(74,96,128,.75);letter-spacing:.1em;line-height:2;}
+.trial-list{list-style:none;border-top:1px solid rgba(182,146,114,.28);}
+.trial-list li{padding:20px 0;border-bottom:1px solid rgba(182,146,114,.22);display:flex;gap:16px;align-items:flex-start;font-size:17px;line-height:1.6;color:var(--ink-body);}
+.trial-list li::before{content:"✓";color:var(--sand-dark);font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;flex-shrink:0;margin-top:2px;}
+
+
+/* ════════════════════════════════════════════════════════
+   13  FINAL CTA  — video background with dark overlay
+════════════════════════════════════════════════════════ */
+.final{
+  background:
+    linear-gradient(rgba(0,17,34,.62), rgba(0,17,34,.62)),
+    url('https://res.cloudinary.com/dcuswyfur/image/upload/v1780272456/family-with-little-son-ranch_hjlgzr.jpg') center center / cover no-repeat;
+  position:relative;overflow:hidden;
+}
+.final-inner{max-width:1380px;margin:0 auto;padding:140px 64px;text-align:center;position:relative;z-index:2;}
+.final-inner h2{font-size:clamp(40px,5.6vw,94px);line-height:.95;letter-spacing:-.01em;margin-bottom:32px;color:#fff;}
+.final-inner h2 em{color:#fff;font-style:normal;display:block;}
+.final-sub{font-size:19px;line-height:1.7;color:rgba(255,255,255,.88);max-width:600px;margin:0 auto 48px;}
+.final-sub strong{color:#fff;}
+
+.final-close{font-family:'Barlow',sans-serif;font-size:24px;font-style:italic;font-weight:600;color:rgba(255,255,255,.9);margin-bottom:44px;}
+.final-btns{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;}
+
+/* ════════════════════════════════════════════════════════
+   14  FOOTER  — deep charcoal navy
+════════════════════════════════════════════════════════ */
+.footer{background:var(--bg-light);border-top:2px solid rgba(0,51,102,.12);margin-left:56px;}
+.footer-top{max-width:1380px;margin:0 auto;padding:80px 64px 60px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;}
+.footer-brand{font-family:'Bebas Neue',sans-serif;font-size:38px;letter-spacing:.06em;color:var(--ink-dark);margin-bottom:16px;}
+.footer-brand span{color:var(--accent);}
+.footer-tagline{font-family:'Barlow',sans-serif;font-style:italic;font-size:17px;color:var(--accent);margin-bottom:14px;}
+.footer-sub{font-size:16px;line-height:1.7;color:var(--ink-body);max-width:300px;}
+.footer-socials{display:flex;gap:12px;margin-top:20px;}
+.footer-socials a{width:38px;height:38px;border:1px solid rgba(0,51,102,.2);display:flex;align-items:center;justify-content:center;color:var(--ink-body);transition:all .3s;text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:12px;}
+.footer-socials a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
+.footer-col h5{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--sand-dark);margin-bottom:22px;}
+.footer-col ul{list-style:none;}
+.footer-col li{padding:8px 0;}
+.footer-col a{font-size:16px;color:var(--ink-body);text-decoration:none;transition:color .25s;display:block;}
+.footer-col a:hover{color:var(--accent);}
+.footer-bottom{max-width:1380px;margin:0 auto;padding:22px 64px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(0,51,102,.1);font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-body);letter-spacing:.1em;}
+.footer-legal{display:flex;gap:24px;}
+.footer-legal a{color:var(--ink-body);text-decoration:none;transition:color .25s;}
+.footer-legal a:hover{color:var(--accent);}
+
+/* ════════════════════════════════════════════════════════
+   IMAGE PLACEHOLDERS
+════════════════════════════════════════════════════════ */
+.img-placeholder {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #002244 0%, #001122 100%);
+  border: 1.5px dashed rgba(182,146,114,.5);
+}
+
+/* Hero placeholder — square */
+.img-ph-hero {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 3px;
+}
+
+/* Portrait placeholder — 3:4 */
+.img-ph-portrait {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 3 / 4;
+  margin-top: 32px;
+}
+
+/* Actual image when src is filled */
+.img-placeholder .ph-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  z-index: 1;
+}
+
+/* Overlay — hidden when real image loads */
+.ph-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 28px,
+      rgba(0,51,102,.06) 28px,
+      rgba(0,51,102,.06) 30px
+    ),
+    linear-gradient(145deg, rgba(0,34,68,.9) 0%, rgba(0,17,34,.95) 100%);
+}
+
+/* HUD corners on placeholder */
+.ph-hud-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--sand-dark);
+}
+.ph-hud-corner.tl { top: 16px; left: 16px; border-right: none; border-bottom: none; }
+.ph-hud-corner.tr { top: 16px; right: 16px; border-left: none; border-bottom: none; }
+.ph-hud-corner.bl { bottom: 16px; left: 16px; border-right: none; border-top: none; }
+.ph-hud-corner.br { bottom: 16px; right: 16px; border-left: none; border-top: none; }
+
+/* Centre label */
+.ph-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  padding: 24px;
+}
+.ph-label svg {
+  color: var(--sand-dark);
+  opacity: .8;
+  width: 36px;
+  height: 36px;
+}
+.ph-label span {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: .12em;
+  color: var(--ink);
+  display: block;
+}
+.ph-spec {
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 12px !important;
+  letter-spacing: .12em !important;
+  color: rgba(207,176,155,.6) !important;
+  line-height: 1.5;
+}
+
+/* When real image is present, hide overlay */
+.img-placeholder .ph-img:not([src=""]) ~ .ph-overlay { display: none; }
+
+/* ════════════════════════════════════════════════════════
+   PRICING PACKAGE — light section redesign
+════════════════════════════════════════════════════════ */
+
+/* Plan cards row */
+.pkg-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 80px;
+}
+
+.pkg-card {
+  background: #fff;
+  border: 1.5px solid rgba(0,51,102,.12);
+  border-radius: 4px;
+  padding: 40px 36px 36px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  transition: box-shadow .35s, transform .35s;
+  box-shadow: 0 2px 16px rgba(0,51,102,.06);
+}
+.pkg-card:hover {
+  box-shadow: 0 8px 40px rgba(0,51,102,.13);
+  transform: translateY(-4px);
+}
+.pkg-featured {
+  border-color: var(--accent);
+  box-shadow: 0 4px 32px rgba(0,51,102,.14);
+}
+.pkg-featured:hover { box-shadow: 0 12px 48px rgba(0,51,102,.22); }
+
+.pkg-badge {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 2px;
+  margin-bottom: 28px;
+  width: fit-content;
+}
+
+.pkg-price-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  margin-bottom: 16px;
+  line-height: 1;
+}
+.pkg-currency {
+  font-family: 'Barlow', sans-serif;
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--ink-body);
+  margin-top: 6px;
+}
+.pkg-amount {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 80px;
+  color: var(--ink-dark);
+  line-height: .9;
+  letter-spacing: -.01em;
+}
+.pkg-featured .pkg-amount { color: var(--accent); }
+.pkg-period {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  color: var(--ink-body);
+  letter-spacing: .1em;
+  margin-left: 4px;
+  align-self: flex-end;
+  padding-bottom: 8px;
+}
+.pkg-saved {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--sand-dark);
+  letter-spacing: .1em;
+  margin-bottom: 18px;
+}
+.pkg-desc {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink-body);
+  margin-bottom: 32px;
+  flex-grow: 1;
+}
+
+.btn-outline-pkg {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 28px;
+  background: transparent;
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all .3s;
+  width: 100%;
+  justify-content: center;
+}
+.btn-outline-pkg:hover { background: var(--accent); color: #fff; }
+.btn-outline-pkg svg { width: 14px; height: 14px; transition: transform .3s; }
+.btn-outline-pkg:hover svg { transform: translateX(3px); }
+
+.btn-primary-pkg {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 28px;
+  background: var(--accent);
+  color: #fff;
+  border: 1.5px solid var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all .3s;
+  width: 100%;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary-pkg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #004488;
+  transform: translateY(100%);
+  transition: transform .4s cubic-bezier(.4,0,.2,1);
+}
+.btn-primary-pkg span, .btn-primary-pkg svg { position: relative; z-index: 2; }
+.btn-primary-pkg:hover::before { transform: translateY(0); }
+.btn-primary-pkg svg { width: 14px; height: 14px; transition: transform .3s; }
+.btn-primary-pkg:hover svg { transform: translateX(3px); }
+
+/* Divider between cards and accordion */
+.pkg-features-hdr {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 8px;
+}
+.pkg-inc-rule {
+  flex: 1;
+  height: 1px;
+  background: rgba(0,51,102,.14);
+}
+.pkg-inc-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--sand-dark);
+  white-space: nowrap;
+}
+
+/* ── ACCORDION 2-COLUMN ── */
+.accordion-2col {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  background: #fff;
+  border: 1px solid rgba(0,51,102,.12);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 2px 24px rgba(0,51,102,.07);
+}
+.accordion-2col .acc-item {
+  border-bottom: 1px solid rgba(0,51,102,.1);
+  border-right: 1px solid rgba(0,51,102,.1);
+}
+/* Every 2nd item (right column) — no right border */
+.accordion-2col .acc-item:nth-child(even) {
+  border-right: none;
+}
+/* Last two items — no bottom border */
+.accordion-2col .acc-item:nth-last-child(-n+2) {
+  border-bottom: none;
+}
+/* Trigger — 3-col (icon, title, chevron) */
+.accordion-2col .acc-trigger {
+  grid-template-columns: 52px 1fr auto;
+}
+/* Hide subtitle in 2-col to keep rows uniform height */
+.accordion-2col .acc-sub {
+  display: none;
+}
+@media(max-width:900px){
+  .accordion-2col {
+    grid-template-columns: 1fr !important;
+  }
+  .accordion-2col .acc-item {
+    border-right: none;
+  }
+  .accordion-2col .acc-item:nth-last-child(-n+2) {
+    border-bottom: 1px solid rgba(0,51,102,.1);
+  }
+  .accordion-2col .acc-item:last-child {
+    border-bottom: none;
+  }
+}
+.accordion {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(0,51,102,.12);
+  border-radius: 4px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 2px 24px rgba(0,51,102,.07);
+}
+
+.acc-item {
+  border-bottom: 1px solid rgba(0,51,102,.1);
+}
+.acc-item:last-child { border-bottom: none; }
+
+.acc-trigger {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 52px 1fr 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 28px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background .25s;
+}
+.acc-trigger:hover { background: rgba(0,51,102,.03); }
+.acc-item.open .acc-trigger { background: rgba(0,51,102,.04); }
+
+.acc-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent-pale, #ccddf0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.acc-icon svg {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+  stroke: var(--accent);
+}
+
+.acc-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: .04em;
+  color: var(--ink-dark);
+  line-height: 1;
+}
+.acc-item.open .acc-title { color: var(--accent); }
+
+.acc-sub {
+  font-family: 'Barlow', sans-serif;
+  font-size: 15px;
+  color: var(--ink-body);
+  line-height: 1.4;
+  padding-right: 16px;
+}
+
+.acc-chevron {
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid rgba(0,51,102,.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all .35s;
+}
+.acc-chevron svg {
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+  transition: transform .35s cubic-bezier(.4,0,.2,1);
+}
+.acc-item.open .acc-chevron {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.acc-item.open .acc-chevron svg {
+  color: #fff;
+  transform: rotate(180deg);
+}
+
+.acc-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .45s cubic-bezier(.4,0,.2,1), padding .35s;
+  padding: 0 28px 0 96px;
+}
+.acc-item.open .acc-body {
+  max-height: 300px;
+  padding: 0 28px 28px 96px;
+}
+.acc-body p {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ink-body);
+  border-left: 2px solid var(--sand-dark);
+  padding-left: 20px;
+}
+
+/* Responsive pricing */
+@media(max-width:900px){
+  .pkg-cards { grid-template-columns: 1fr; }
+  .acc-trigger { grid-template-columns: 44px 1fr auto; }
+  .acc-sub { display: none; }
+  .acc-body { padding-left: 28px; }
+  .acc-item.open .acc-body { padding-left: 28px; }
+}
+
+/* img-ph-fall — tall portrait in fall section */
+.img-ph-fall {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 3px;
+}
+.fall-photo {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,.18);
+  border: 1px solid rgba(182,146,114,.22);
+}
+
+/* ════════════════════════════════════════════════════════
+   WHY EQUINEX WORKS — modern side-by-side cards
+════════════════════════════════════════════════════════ */
+.why-section {
+  background: var(--bg) !important;
+  margin-left: 56px;
+  padding: 120px 0;
+}
+.why-inner {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 64px;
+}
+
+/* HEADER */
+.why-hdr {
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto 72px;
+}
+.why-hdr .eyebrow { color: var(--sand); display: block; margin-bottom: 18px; }
+.why-hdr h2 {
+  font-size: clamp(46px, 5.5vw, 78px);
+  color: var(--ink);
+  margin-bottom: 24px;
+  line-height: 1;
+}
+.why-hdr h2 em { color: var(--sand); font-style: normal; }
+.why-lead {
+  font-size: 19px;
+  line-height: 1.7;
+  color: rgba(255,255,255,.78);
+}
+
+/* SIDE-BY-SIDE GRID */
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-bottom: 80px;
+  position: relative;
+}
+.why-grid::before {
+  content: "VS";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  background: var(--bg);
+  border: 1.5px solid rgba(182,146,114,.4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: .08em;
+  color: var(--sand);
+  z-index: 2;
+}
+
+/* COLUMNS */
+.why-col {
+  background: rgba(0,40,90,.32);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 6px;
+  padding: 44px 36px;
+  position: relative;
+  backdrop-filter: blur(4px);
+  transition: transform .4s, box-shadow .4s, border-color .4s;
+}
+.why-col:hover { transform: translateY(-3px); }
+
+.why-col-them {
+  background: rgba(40,45,55,.42);
+  border-color: rgba(150,150,160,.14);
+}
+.why-col-them:hover { border-color: rgba(150,150,160,.25); }
+
+.why-col-us {
+  background: linear-gradient(155deg, rgba(0,60,130,.55) 0%, rgba(0,40,90,.65) 100%);
+  border-color: rgba(182,146,114,.42);
+  box-shadow: 0 8px 40px rgba(0,40,90,.4);
+}
+.why-col-us:hover {
+  border-color: var(--sand-dark);
+  box-shadow: 0 12px 56px rgba(0,40,90,.55);
+}
+
+/* CARD HEADER */
+.why-col-head {
+  padding-bottom: 28px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+.why-col-us .why-col-head { border-bottom-color: rgba(182,146,114,.28); }
+
+.why-col-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: rgba(150,150,160,.14);
+  border: 1px solid rgba(150,150,160,.22);
+  border-radius: 100px;
+  margin-bottom: 18px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.65);
+}
+.why-col-pill svg {
+  width: 14px;
+  height: 14px;
+  color: rgba(255,255,255,.65);
+}
+.why-col-pill-us {
+  background: rgba(182,146,114,.18);
+  border-color: var(--sand-dark);
+  color: var(--sand);
+}
+.why-col-pill-us svg { color: var(--sand); }
+
+.why-col-head h3 {
+  font-size: clamp(24px, 2.6vw, 32px);
+  color: var(--ink);
+  margin-bottom: 10px;
+  letter-spacing: .02em;
+  line-height: 1.05;
+}
+.why-col-them .why-col-head h3 { color: rgba(255,255,255,.72); }
+.why-col-us .why-col-head h3 { color: #fff; }
+.why-col-head p {
+  font-size: 16px;
+  line-height: 1.55;
+  color: rgba(255,255,255,.58);
+}
+
+/* LIST */
+.why-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.why-list li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 16px;
+  align-items: flex-start;
+}
+.why-list-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(180,80,80,.18);
+  border: 1px solid rgba(204,68,68,.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.why-list-icon svg {
+  width: 14px;
+  height: 14px;
+  color: #d96868;
+}
+.why-list-icon.us {
+  background: rgba(182,146,114,.22);
+  border-color: var(--sand-dark);
+}
+.why-list-icon.us svg { color: var(--sand); }
+
+.why-list li h4 {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: 0;
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+.why-col-them .why-list li h4 { color: rgba(255,255,255,.78); }
+.why-col-us .why-list li h4 { color: #fff; }
+.why-list li p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(255,255,255,.58);
+}
+.why-col-us .why-list li p { color: rgba(255,255,255,.78); }
+
+/* SMS callout */
+.why-sms {
+  background: var(--bg2);
+  border: 1px solid rgba(0,51,102,.35);
+  border-left: 4px solid var(--sand-dark);
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 0;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.why-sms-left {
+  padding: 48px 40px;
+  background: rgba(0,51,102,.2);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  border-right: 1px solid rgba(0,51,102,.3);
+}
+.why-sms-icon {
+  width: 56px;
+  height: 56px;
+  border: 1.5px solid var(--sand-dark);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.why-sms-icon svg { width: 24px; height: 24px; color: var(--sand-dark); }
+.why-sms-left h3 {
+  font-size: 36px;
+  color: var(--ink);
+  line-height: 1;
+}
+.why-sms-body {
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.why-sms-body p {
+  font-size: 17px;
+  line-height: 1.75;
+  color: rgba(255,255,255,.82);
+}
+.why-sms-quote {
+  font-family: 'Barlow', sans-serif;
+  font-size: 18px;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.5;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0,51,102,.3);
+}
+.why-sms-quote span {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  color: var(--sand-dark);
+  line-height: .5;
+  vertical-align: -10px;
+  margin-right: 4px;
+}
+
+/* Responsive */
+@media(max-width:1000px){
+  .why-grid { grid-template-columns: 1fr; gap: 24px; }
+  .why-grid::before {
+    top: auto;
+    bottom: -34px;
+    transform: translateX(-50%);
+    left: 50%;
+    width: 48px;
+    height: 48px;
+    font-size: 18px;
+    display: none;
+  }
+  .why-sms { grid-template-columns: 1fr; }
+  .why-sms-left { border-right: none; border-bottom: 1px solid rgba(0,51,102,.3); padding: 36px 28px; }
+  .why-sms-body { padding: 28px; }
+}
+
+/* ── FALL STEPS ACCORDION (steps 02-04) ── */
+.fall-acc {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(182,146,114,.22);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 0;
+}
+
+.fall-acc-item {
+  border-bottom: 1px solid rgba(182,146,114,.18);
+}
+.fall-acc-item:last-child { border-bottom: none; }
+
+.fall-acc-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 24px;
+  background: var(--bg-light2);
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background .25s;
+}
+.fall-acc-trigger:hover { background: #e4ddd4; }
+.fall-acc-item.open .fall-acc-trigger {
+  background: var(--bg-light);
+  border-bottom: 1px solid rgba(182,146,114,.22);
+}
+
+.fall-acc-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  line-height: 1;
+  color: rgba(182,146,114,.45);
+  flex-shrink: 0;
+  width: 38px;
+  transition: color .3s;
+}
+.fall-acc-item.open .fall-acc-num { color: var(--accent); }
+
+.fall-acc-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: .04em;
+  color: var(--ink-dark);
+  flex: 1;
+  line-height: 1;
+  transition: color .3s;
+}
+.fall-acc-item.open .fall-acc-title { color: var(--accent); }
+
+.fall-acc-chev {
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid rgba(0,51,102,.22);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all .35s;
+}
+.fall-acc-chev svg {
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+  transition: transform .35s cubic-bezier(.4,0,.2,1);
+}
+.fall-acc-item.open .fall-acc-chev {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.fall-acc-item.open .fall-acc-chev svg {
+  color: #fff;
+  transform: rotate(180deg);
+}
+
+.fall-acc-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .45s cubic-bezier(.4,0,.2,1), padding .35s;
+  padding: 0 24px 0 80px;
+  background: var(--bg-light);
+}
+.fall-acc-item.open .fall-acc-body {
+  max-height: 220px;
+  padding: 20px 24px 24px 80px;
+}
+.fall-acc-body p {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ink-body);
+  border-left: 2px solid var(--sand-dark);
+  padding-left: 18px;
+}
+
+/* ════════════════════════════════════════════════════════
+   READABILITY SCALE — 17px minimum floor
+   Tiered system scaled up from a 17px smallest size:
+   · Labels / mono / eyebrows ......... 17px (floor)
+   · Body text / list items ........... 18px
+   · Emphasis sub-text ................ 20px
+   · Card subheads (h4) ............... 22–24px
+   · Section headings ................. clamp (unchanged)
+════════════════════════════════════════════════════════ */
+
+/* Base */
+body { font-size: 18px; line-height: 1.75; }
+:root {
+  --ink-dim: #99bbdd;
+  --ink-mute: #5580aa;
+  --ink-body: #2a4a6a;
+  --ink-dim-dark: #2a4a6a;
+}
+
+/* ── SMALLEST TIER → 17px floor (decorative labels) ── */
+.eyebrow { font-size: 17px; letter-spacing: .14em; }
+.worry-qs-label,
+.worry-note,
+.sand-note,
+.fall-panel h4,
+.care-tag,
+.care-acc-tag,
+.step-label,
+.step-num-abs,
+.why-col-hdr-inner,
+.why-row-label,
+.why-col-pill,
+.why-col-pill-us,
+.serge-prole,
+.serge-quote cite,
+.inc-label,
+.pkg-saved,
+.pkg-period,
+.cred-stat-unit,
+.cred-world-sub,
+.trial-detail,
+.footer-col h5,
+.footer-bottom,
+.footer-legal a,
+.katek-credit,
+.nav-links a,
+.nav-cta,
+.pricing-note { font-size: 17px; }
+
+/* Tighten tracking on the bumped uppercase labels so they don't read as headings */
+.eyebrow, .worry-qs-label, .care-tag, .care-acc-tag, .step-label,
+.why-row-label, .why-col-pill, .serge-prole, .inc-label,
+.footer-col h5, .nav-links a, .nav-cta { letter-spacing: .12em; }
+
+/* ── BUTTONS — bigger tap targets ── */
+.btn { font-size: 17px; padding: 20px 42px; letter-spacing: .12em; }
+.btn svg { width: 18px; height: 18px; }
+.btn-outline-pkg, .btn-primary-pkg { font-size: 17px; padding: 18px 32px; }
+.btn-sand, .btn-outline-sand { font-size: 17px; }
+
+/* ── BODY TIER → 18px ── */
+.cred-world-list li,
+.fall-step p,
+.fall-panel p,
+.fail-list li,
+.fall-acc-body p,
+.feat-card p,
+.group-card p,
+.gc-content p,
+.stat-label,
+.nbullet p,
+.care-card p,
+.care-acc-body p,
+.step p,
+.why-cell,
+.why-list li p,
+.inc-item,
+.pkg-desc,
+.acc-body p,
+.footer-sub,
+.footer-col a { font-size: 18px; line-height: 1.75; }
+
+.why-list li h4 { font-size: 18px; }
+.acc-sub { font-size: 18px; line-height: 1.5; }
+
+/* Remaining decorative labels lifted to floor */
+.care-acc-tag { font-size: 17px; letter-spacing: .12em; }
+.footer-col h5 { font-size: 17px; letter-spacing: .12em; }
+.footer-socials a { font-size: 17px; }
+.rail-scroll { font-size: 11px; letter-spacing: .3em; }
+
+/* ── EMPHASIS SUB-TEXT → 19–20px ── */
+.hero-sub { font-size: 20px; line-height: 1.7; }
+.cred-lead { font-size: 20px; line-height: 1.8; }
+.worry-intro { font-size: 20px; line-height: 1.75; }
+.worry-qs p { font-size: 21px; line-height: 1.6; }
+.worry-card p { font-size: 19px; line-height: 1.8; }
+.fall-header .sub { font-size: 20px; line-height: 1.7; }
+.track-hdr .sub { font-size: 20px; }
+.groups-hdr .sub { font-size: 19px; }
+.care-lead p { font-size: 19px; line-height: 1.8; }
+.how-hdr p { font-size: 20px; line-height: 1.7; }
+.why-lead { font-size: 20px; }
+.why-top-note p { font-size: 19px; }
+.why-sms-body p { font-size: 19px; line-height: 1.8; }
+.why-sms-quote { font-size: 20px; line-height: 1.55; }
+.serge-right p { font-size: 19px; line-height: 1.82; }
+.serge-philosophy { font-size: 22px; }
+.serge-quote q { font-size: 22px; line-height: 1.5; }
+.trial-left p { font-size: 19px; line-height: 1.8; }
+.trial-list li { font-size: 19px; line-height: 1.65; padding: 22px 0; }
+.trial-list li::before { font-size: 18px; }
+.final-sub { font-size: 20px; line-height: 1.75; }
+.final-close { font-size: 26px; }
+.footer-tagline { font-size: 19px; }
+.why-col-head p { font-size: 18px; }
+
+/* ── CARD SUBHEADS (h4 / titles) → 22–24px ── */
+.feat-card h4 { font-size: 23px; }
+.group-card h4 { font-size: 25px; }
+.care-card h4 { font-size: 23px; }
+.care-acc-title { font-size: 24px; }
+.step h4 { font-size: 23px; }
+.fall-step h4 { font-size: 24px; }
+.fall-acc-title { font-size: 25px; }
+.acc-title { font-size: 25px; }
+.worry-card h4 { font-size: clamp(25px, 2.5vw, 35px); }
+.why-sms-left h3 { font-size: 40px; }
+.serge-pname { font-size: 27px; }
+.cred-stat-num { font-size: 78px; }
+.katek-credit {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--sand-dark);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(182,146,114,.35);
+  padding-bottom: 1px;
+  transition: color .25s, border-color .25s;
+}
+.katek-credit:hover { color: var(--accent); border-color: var(--accent); }
+
+/* Inline small buttons - minimum tap target */
+a[style*="font-size:12px"], button[style*="font-size:12px"] { font-size: 13px !important; }
+.btn[style*="font-size:12px"] { font-size: 13px !important; }
+
+/* ════════════════════════════════════════════════════════
+   PHOTO GALLERY STRIP — auto-scrolling
+════════════════════════════════════════════════════════ */
+.gallery-strip {
+  width: 100%;
+  margin-left: 56px;
+  margin-top: -48px;
+  overflow: hidden;
+  background: var(--bg-light2);
+  border-top: 1px solid rgba(182,146,114,.2);
+  border-bottom: 1px solid rgba(182,146,114,.2);
+  padding: 0;
+  position: relative;
+}
+/* Fade edges */
+.gallery-strip::before,
+.gallery-strip::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 80px;
+  z-index: 2;
+  pointer-events: none;
+}
+.gallery-strip::before {
+  left: 0;
+  background: linear-gradient(to right, var(--bg-light2), transparent);
+}
+.gallery-strip::after {
+  right: 0;
+  background: linear-gradient(to left, var(--bg-light2), transparent);
+}
+
+.gallery-track {
+  display: flex;
+  gap: 12px;
+  padding: 16px 0;
+  width: max-content;
+  animation: gallery-scroll 36s linear infinite;
+}
+.gallery-strip:hover .gallery-track {
+  animation-play-state: paused;
+}
+
+.gallery-item {
+  flex-shrink: 0;
+  width: 280px;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform .6s ease;
+}
+.gallery-item:hover img {
+  transform: scale(1.06);
+}
+
+@keyframes gallery-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@media(max-width:768px){
+  .gallery-strip { margin-left: 0; }
+  .gallery-item { width: 200px; height: 150px; }
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  .hero-inner,.trial-inner,.serge-inner{grid-template-columns:1fr;}
+  .worry-header,.worry-body,.groups-hdr,.care-hdr,.plans-wrap{grid-template-columns:1fr;}
+  .feat-grid,.care-grid{grid-template-columns:1fr 1fr;}
+  .stats-row,.nbullets{grid-template-columns:1fr 1fr;}
+  .steps{grid-template-columns:1fr 1fr;}
+  .groups-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .inc-grid{grid-template-columns:1fr;}
+}
+@media(max-width:768px){
+  .rail{display:none;}
+  .nav-wrapper{margin-left:0;}
+  .nav{padding:16px 24px;}
+  .nav-links{display:none;}
+  .hero,.footer{margin-left:0;}
+  .section{margin-left:0;padding:80px 0;}
+  .sec-inner,.hero-inner,.cred-wrap,.fall-inner,.track-inner,.groups-inner,.numbers-inner,.care-inner,.how-inner,.serge-inner,.pricing-inner,.trial-inner,.final-inner,.footer-top,.footer-bottom{padding-left:24px;padding-right:24px;}
+  .feat-grid,.care-grid,.steps,.stats-row,.nbullets,.inc-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;gap:16px;text-align:center;}
+  .hf1,.hf2,.hf3{display:none;}
+  .serge-label{font-size:80px;}
+}
+</style>
+</head>
+<body>
+
+<!-- RAIL -->
+<aside class="rail">
+  <div></div>
+  <div class="rail-dots">
+    <div class="rail-dot active" data-s="0"></div>
+    <div class="rail-dot" data-s="1"></div>
+    <div class="rail-dot" data-s="2"></div>
+    <div class="rail-dot" data-s="3"></div>
+    <div class="rail-dot" data-s="4"></div>
+    <div class="rail-dot" data-s="5"></div>
+    <div class="rail-dot" data-s="6"></div>
+    <div class="rail-dot" data-s="7"></div>
+    <div class="rail-dot" data-s="8"></div>
+    <div class="rail-dot" data-s="9"></div>
+    <div class="rail-dot" data-s="10"></div>
+    <div class="rail-dot" data-s="11"></div>
+    <div class="rail-dot" data-s="12"></div>
+  </div>
+  <div class="rail-scroll">Scroll</div>
+</aside>
+
+<!-- NAV -->
+<div class="nav-wrapper">
+<nav class="nav" id="mainnav">
+  <a href="#" style="display:flex;align-items:center;text-decoration:none;">
+    <img src="https://res.cloudinary.com/dcuswyfur/image/upload/v1780004879/ChatGPT_Image_29_May_2026_00_46_08_1_y8w4el.png" alt="Equinex" style="height:44px;width:auto;object-fit:contain;display:block;">
+  </a>
+  <div class="nav-links">
+    <a href="#s3">Safety</a>
+    <a href="#s4">Tracking</a>
+    <a href="#s7">Care</a>
+    <a href="#s10">Pricing</a>
+    <a href="#s9">About</a>
+  </div>
+  <a href="#s11" class="nav-cta">Free Trial</a>
+</nav>
+</div>
+
+<!-- ════════ 01 HERO ════════ -->
+<section class="hero" id="s0" data-section="0">
+  <div class="hero-grain"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-label" data-f>
+        <div class="hero-accent-line"></div>
+        <span class="eyebrow">Trail Safety Platform</span>
+      </div>
+      <h1 class="display hero-title" data-f>
+        <span class="t1">Never Ride Alone.</span>
+        <span class="t2">Always Ride Safe.</span>
+      </h1>
+      <p class="hero-sub" data-f>The complete equestrian platform for trail tracking, rider safety, and comprehensive horse care.</p>
+      <div class="hero-actions" data-f>
+        <a href="#s11" class="btn btn-sand"><span>Start Your Free Trial</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        <a href="#s8" class="btn btn-ghost-light">See How It Works</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 02 CREDIBILITY ════════ -->
+<section class="section cred" id="s1" data-section="1">
+  <div class="cred-wrap">
+
+    <!-- Centered intro -->
+    <div class="cred-intro" data-f>
+      <span class="eyebrow">About the Founder</span>
+      <h2>Built by Someone Who Has <em>Lived Both Worlds</em></h2>
+      <p class="cred-lead">Equinex was not built by a tech entrepreneur who discovered horses last year. It was built by <strong>Serge Cohen</strong> — a lifelong horseman, best-selling author of <em>"The Connected Horse,"</em> and seasoned software architect uniquely positioned to understand what riders truly need.</p>
+    </div>
+
+    <!-- Dual worlds -->
+    <div class="cred-duo" data-f>
+
+      <!-- Saddle -->
+      <article class="cred-world">
+        <div class="cred-world-top">
+          <div class="cred-world-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17h4l2-5 3 8 3-11 2 8h4"/></svg>
+          </div>
+          <div class="cred-world-stat">
+            <span class="cred-stat-num">55</span>
+            <span class="cred-stat-unit">years</span>
+          </div>
+        </div>
+        <h3>In the Saddle</h3>
+        <p class="cred-world-sub">A lifetime of horsemanship</p>
+        <ul class="cred-world-list">
+          <li><span class="cw-dot"></span>Began at age 4 at the Poney-Club de Bois Guilbert, France</li>
+          <li><span class="cw-dot"></span>Trained racehorses and competed in hunter/jumpers</li>
+          <li><span class="cw-dot"></span>Gentled and trained wild BLM mustangs</li>
+        </ul>
+      </article>
+
+      <!-- Divider -->
+      <div class="cred-divider"><span>&amp;</span></div>
+
+      <!-- Software -->
+      <article class="cred-world">
+        <div class="cred-world-top">
+          <div class="cred-world-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <div class="cred-world-stat">
+            <span class="cred-stat-num">35</span>
+            <span class="cred-stat-unit">years</span>
+          </div>
+        </div>
+        <h3>Building Software</h3>
+        <p class="cred-world-sub">A career architecting platforms</p>
+        <ul class="cred-world-list">
+          <li><span class="cw-dot"></span>Led teams at Advanced Bionics, Western Mutual &amp; ProSites</li>
+          <li><span class="cw-dot"></span>Architected platforms for 189,000+ websites at ProSites</li>
+          <li><span class="cw-dot"></span>AWS Certified Developer · Microsoft MCSD · Scrum Master (PSM I)</li>
+        </ul>
+      </article>
+
+    </div>
+
+    <!-- CTA -->
+    <div class="cred-cta-row" data-f>
+      <a href="#s9" class="btn btn-outline-sand"><span>Meet the Founder</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════ 03 WORRY ════════ -->
+<section class="section worry" id="s2" data-section="2">
+  <div class="worry-glow"></div>
+  <div class="worry-inner">
+    <div class="worry-header">
+      <div data-f>
+        <span class="eyebrow" style="margin-bottom:18px;display:block;">The Reality</span>
+        <h2>The Reality of <em>Riding Alone</em></h2>
+      </div>
+      <div class="worry-intro" data-f>
+        <p>You love the freedom of the trail. The quiet connection with your horse. The peace that comes from hours in the saddle on familiar routes or new adventures.</p>
+        <p style="margin-top:14px;">But there's always that thought in the back of your mind.</p>
+      </div>
+    </div>
+    <div class="worry-body">
+      <div class="worry-qs" data-f>
+        <div class="worry-qs-label">What if something happens?</div>
+        <p>What if your horse spooks and you fall in a remote area?</p>
+        <p>What if you're unconscious and can't call for help?</p>
+        <p>What if your family has no idea where you are or how to find you?</p>
+        <p>What if hours pass before anyone realizes something's wrong?</p>
+        <p class="worry-note">These aren't paranoid fears. They're real scenarios that happen to experienced riders every year.</p>
+      </div>
+      <div class="worry-card" data-f>
+        <h4>Trail riding shouldn't come with worry.</h4>
+        <p>Your family shouldn't spend the ride anxious, wondering if you're okay. You shouldn't have to choose between the freedom of riding alone and the safety of riding with others.</p>
+        <p>Equinex is the complete platform that solves this. Trail tracking and fall detection for rider safety. Real-time sharing for family peace of mind. Comprehensive horse care tools you'll discover along the way. Everything the modern rider needs in one place.</p>
+        <a href="#s3" class="btn btn-primary" style="margin-top:8px;"><span>See How Equinex Helps</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 04 FALL DETECTION ════════ -->
+<section class="section fall" id="s3" data-section="3">
+  <div class="fall-inner">
+    <div class="fall-header" data-f>
+      <span class="eyebrow">Fall Detection</span>
+      <h2>Designed to <em>Reduce the Time</em> It Takes to Get Help</h2>
+      <p class="sub">Equinex uses multiple phone sensors to detect when you've fallen and notify your emergency contacts to reduce the time it takes to get help.</p>
+    </div>
+    <div class="fall-grid">
+      <div class="fall-steps" data-f>
+        <div class="fall-step">
+          <div class="fall-step-num">01</div>
+          <div><h4>Smart Detection</h4><p>Equinex uses your phone's accelerometer, barometer, gyroscope, and GPS to work together and identify fall patterns specific to horse riding. Unlike fitness trackers designed for runners, Equinex understands horses. Jumping doesn't trigger false alarms. The system was designed to recognize actual falls, whether your horse stops immediately or bolts with your phone still in the saddlebag.</p></div>
+        </div>
+
+        <!-- Steps 02–04: collapsible -->
+        <div class="fall-acc">
+
+          <div class="fall-acc-item" id="fall-acc-1">
+            <button class="fall-acc-trigger" aria-expanded="false" onclick="toggleFallAcc(this)">
+              <span class="fall-acc-num">02</span>
+              <span class="fall-acc-title">Response Window</span>
+              <span class="fall-acc-chev">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+              </span>
+            </button>
+            <div class="fall-acc-body">
+              <p>When a potential fall is detected, your phone sounds a local alarm every 30 seconds. You have 3–4 minutes to confirm you're okay or request immediate help. If you don't respond, the system assumes you need assistance.</p>
+            </div>
+          </div>
+
+          <div class="fall-acc-item" id="fall-acc-2">
+            <button class="fall-acc-trigger" aria-expanded="false" onclick="toggleFallAcc(this)">
+              <span class="fall-acc-num">03</span>
+              <span class="fall-acc-title">Automatic Emergency Alert</span>
+              <span class="fall-acc-chev">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+              </span>
+            </button>
+            <div class="fall-acc-body">
+              <p>After 3–4 minutes of no response, Equinex sends an SMS to your emergency contacts with a web link showing your exact location, your complete ride route, all photos taken during the ride, and elevation data. Everything rescuers need to find you fast. They don't need the app and can export the data into their own system.</p>
+            </div>
+          </div>
+
+          <div class="fall-acc-item" id="fall-acc-3">
+            <button class="fall-acc-trigger" aria-expanded="false" onclick="toggleFallAcc(this)">
+              <span class="fall-acc-num">04</span>
+              <span class="fall-acc-title">Search and Rescue Ready</span>
+              <span class="fall-acc-chev">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+              </span>
+            </button>
+            <div class="fall-acc-body">
+              <p>Your emergency contacts can forward the link directly to Search and Rescue teams, who receive not just a dot on a map, but your entire trail with waypoints, terrain details, and visual documentation. This gives rescue teams the information they need to reduce response time.</p>
+            </div>
+          </div>
+
+        </div>
+        <div style="padding-top:32px;"><a href="#s11" class="btn btn-primary"><span>Try Fall Detection Free</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div>
+      </div>
+      <!-- Image placeholder replacing the two text panels -->
+      <div class="fall-side" data-f>
+        <div class="fall-photo">
+          <img src="https://res.cloudinary.com/dcuswyfur/image/upload/v1780271856/IMG_1486_LE_upscale_prime_derfwd.jpg" alt="Rider with fall detection technology" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 04b WHY EQUINEX WORKS ════════ -->
+<section class="section why-section" id="s3b" data-section="3">
+  <div class="why-inner">
+
+    <!-- HEADER -->
+    <div class="why-hdr" data-f>
+      <span class="eyebrow">The Difference</span>
+      <h2>Why Equinex Works <em>Where Others Fail</em></h2>
+      <p class="why-lead">Apple Watch, Garmin, Strava, and AllTrails were designed for runners and cyclists, not horse riders. Here's what changes when an app is built for the saddle.</p>
+    </div>
+
+    <!-- SIDE-BY-SIDE CARDS -->
+    <div class="why-grid" data-f>
+
+      <!-- OTHERS -->
+      <article class="why-col why-col-them">
+        <header class="why-col-head">
+          <div class="why-col-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="8" y1="8" x2="16" y2="16"/><line x1="16" y1="8" x2="8" y2="16"/></svg>
+            <span>Generic Tracking Apps</span>
+          </div>
+          <h3>Apple Watch · Garmin · Strava · AllTrails</h3>
+          <p>Designed for runners and cyclists.</p>
+        </header>
+        <ul class="why-list">
+          <li>
+            <div class="why-list-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+            <div>
+              <h4>False alarms during jumping</h4>
+              <p>High G-forces on landing trigger emergency alerts that aren't real falls.</p>
+            </div>
+          </li>
+          <li>
+            <div class="why-list-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+            <div>
+              <h4>Phone must be on your body</h4>
+              <p>If your phone is in the saddlebag, fall detection simply doesn't work.</p>
+            </div>
+          </li>
+          <li>
+            <div class="why-list-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+            <div>
+              <h4>Limited to existing trails</h4>
+              <p>Rely on trail databases. Off-trail riding patterns aren't understood.</p>
+            </div>
+          </li>
+          <li>
+            <div class="why-list-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+            <div>
+              <h4>Push notification alerts</h4>
+              <p>Your contact needs the same app, notifications on, and phone unlocked.</p>
+            </div>
+          </li>
+        </ul>
+      </article>
+
+      <!-- EQUINEX -->
+      <article class="why-col why-col-us">
+        <header class="why-col-head">
+          <div class="why-col-pill why-col-pill-us">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Built For Riders</span>
+          </div>
+          <h3>EQUINEX</h3>
+          <p>Built specifically for horses and horse riders from the ground up.</p>
+        </header>
+        <ul class="why-list">
+          <li>
+            <div class="why-list-icon us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div>
+              <h4>Horse-specific motion intelligence</h4>
+              <p>Jumping never triggers a false alarm. The system knows the difference.</p>
+            </div>
+          </li>
+          <li>
+            <div class="why-list-icon us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div>
+              <h4>Works in your saddlebag</h4>
+              <p>Detection runs regardless of where your phone is positioned.</p>
+            </div>
+          </li>
+          <li>
+            <div class="why-list-icon us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div>
+              <h4>Maps any terrain you ride</h4>
+              <p>On-trail, off-trail, open country, arena, and everything between.</p>
+            </div>
+          </li>
+          <li>
+            <div class="why-list-icon us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div>
+              <h4>SMS alerts every time</h4>
+              <p>If they own a phone, they get the alert. No app. No configuration.</p>
+            </div>
+          </li>
+        </ul>
+      </article>
+
+    </div>
+
+    <!-- ── SMS Matters callout ── -->
+    <div class="why-sms" data-f>
+      <div class="why-sms-left">
+        <div class="why-sms-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        </div>
+        <h3>Why SMS Matters</h3>
+      </div>
+      <div class="why-sms-body">
+        <p>Most ride-tracking apps alert emergency contacts through push notifications. For that to actually reach someone, your contact needs the same app installed, notifications enabled, and their phone unlocked. Miss any of those and the alert never arrives. That means the one moment the system is supposed to work is the one moment it quietly fails.</p>
+        <p>Equinex sends SMS. Your spouse, your barn manager, your neighbor, whoever you choose, gets a text message with your location and a link to your live ride. No app to install. No notifications to configure. If they own a phone, they receive the alert.</p>
+        <div class="why-sms-quote">
+          <span>"</span>That's the difference between a feature that looks good in a demo and a system that works the one time you need it.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════ 05 TRACKING ════════ -->
+<section class="section track" id="s4" data-section="4">
+  <div class="track-inner">
+    <div class="track-hdr" data-f>
+      <span class="eyebrow">GPS Tracking</span>
+      <h2>Track Every Ride. <em>Share Every Adventure.</em></h2>
+      <p class="sub">Equinex turns every trail ride into a documented adventure you can share with anyone, anytime.</p>
+    </div>
+    <div class="feat-grid" data-f>
+      <div class="feat-card"><div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></div><h4>Live Ride Sharing</h4><p>Send a link to your spouse, friend, or barn manager before you head out. They can watch your progress in real-time on any device without downloading an app. They see exactly where you are, which trail you're on, and that you're moving safely.</p></div>
+      <div class="feat-card"><div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg></div><h4>Route Mapping</h4><p>Your ride is automatically mapped with GPS coordinates, showing your complete path with elevation changes, distance covered, and time spent. Review your route afterward or share it with friends planning their next ride.</p></div>
+      <div class="feat-card"><div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h4>Geotagged Photos &amp; Waypoints</h4><p>Take photos during your ride and they're automatically pinned to the exact spot on your trail map. Mark water crossings, hazards, gates, or scenic overlooks with custom waypoints. Anyone viewing your shared ride sees your photos exactly where you took them.</p></div>
+      <div class="feat-card"><div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="3" y1="20" x2="21" y2="20"/></svg></div><h4>Ride Statistics</h4><p>After every ride: distance, time, average speed, elevation gain, and detailed metrics. Track your progress over time and compare routes to see which trails challenge you most.</p></div>
+      <div class="feat-card"><div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div><h4>Share Anytime, With Anyone</h4><p>Every ride generates a unique web link you can share during the ride or afterward. Friends, family, or fellow riders can view your entire adventure without needing the app.</p></div>
+      <div class="feat-card" style="display:flex;flex-direction:column;justify-content:space-between;"><div><div class="feat-icon" style="background:rgba(0,51,102,.08);border-color:rgba(0,51,102,.2);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><h4>Ready to start tracking?</h4><p>Join hundreds of riders already documenting their trails with Equinex.</p></div><a href="#s11" class="btn btn-primary" style="margin-top:24px;width:fit-content;padding:16px 28px;font-size:17px;"><span>Start Tracking Rides</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 06 GROUPS ════════ -->
+<section class="section groups" id="s5" data-section="5">
+  <div class="groups-inner">
+    <div class="groups-hdr">
+      <div data-f><span class="eyebrow" style="margin-bottom:18px;display:block;">Groups &amp; Clubs</span><h2>Coordinate Rides. Track Everyone. <em>Ride Safer Together.</em></h2></div>
+      <div class="sub" data-f><p>Equinex isn't just for solo riders. Group rides, trail clubs, dude ranches, and tourist outfitters use Equinex to coordinate large groups and ensure everyone's safety.</p><a href="#s11" class="btn btn-outline-sand" style="margin-top:28px;"><span>Learn About Group Features</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div>
+    </div>
+    <div class="groups-grid" data-f>
+      <div class="group-card group-card-img" style="background-image:url('https://res.cloudinary.com/dcuswyfur/image/upload/v1780272417/hands-girl-using-phone_xvzjk3.jpg');">
+        <div class="gc-overlay"></div>
+        <div class="gc-content">
+          <div class="gc-num">01</div>
+          <h4>Group Ride Coordination</h4>
+          <p>Create a group ride and invite participants. During the ride, everyone sees where each rider is on the map in real-time. If someone falls behind or gets separated, you know immediately. If someone falls, the entire group is alerted with their exact location.</p>
+        </div>
+      </div>
+      <div class="group-card group-card-img" style="background-image:url('https://res.cloudinary.com/dcuswyfur/image/upload/v1780272425/close-up-person-holding-map_w9j8on.jpg');">
+        <div class="gc-overlay"></div>
+        <div class="gc-content">
+          <div class="gc-num">02</div>
+          <h4>Consolidated Ride Documentation</h4>
+          <p>After a group ride, all photos and waypoints from every rider are consolidated onto a single map, perfectly geotagged. Relive the entire ride from multiple perspectives, and share one complete link with everyone who participated.</p>
+        </div>
+      </div>
+      <div class="group-card group-card-img" style="background-image:url('https://res.cloudinary.com/dcuswyfur/image/upload/v1780272463/beautiful-woman-standing-with-horse_k6stjf.jpg');">
+        <div class="gc-overlay"></div>
+        <div class="gc-content">
+          <div class="gc-num">03</div>
+          <h4>Tourist Outfit Safety</h4>
+          <p>Dude ranches and trail riding businesses use Equinex to track guest rides, monitor guide locations, and respond immediately if someone needs help. Professional liability and guest safety rolled into one platform.</p>
+        </div>
+      </div>
+      <div class="group-card group-card-img" style="background-image:url('https://res.cloudinary.com/dcuswyfur/image/upload/v1780272433/female-equestrian-instructor-teaching-child-how-ride-horse_kxdits.jpg');">
+        <div class="gc-overlay"></div>
+        <div class="gc-content">
+          <div class="gc-num">04</div>
+          <h4>Club &amp; Community Features</h4>
+          <p>Trail clubs use Equinex to document favorite routes, share discoveries with members, and build a library of tried-and-tested trails with photos and waypoints from actual rides.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 07 NUMBERS ════════ -->
+<section class="section numbers" id="s6" data-section="6">
+  <div class="numbers-inner">
+    <div class="numbers-hdr" data-f><span class="eyebrow">The Numbers</span><h2>Proven Technology, <em>Growing Community</em></h2></div>
+    <div class="stats-row" data-f>
+      <div class="stat-box"><div class="stat-num">400<sup>+</sup></div><div class="stat-label">Active riders since launching ride tracking in March 2026</div></div>
+      <div class="stat-box"><div class="stat-num">0</div><div class="stat-label">Apps required for emergency contacts to receive your ride link and location</div></div>
+      <div class="stat-box"><div class="stat-num">189<sup>K</sup></div><div class="stat-label">Websites architected by our founder at ProSites — platform-scale experience</div></div>
+    </div>
+    <div class="nbullets" data-f>
+      <div class="nbullet"><span class="nbullet-dot"></span><p>Designed specifically for horses: not adapted from running or cycling apps</p></div>
+      <div class="nbullet"><span class="nbullet-dot"></span><p>Works in saddlebags: fall detection functions even when phone isn't on your body</p></div>
+      <div class="nbullet"><span class="nbullet-dot"></span><p>Real-time sharing via web link: no app download required for viewers</p></div>
+      <div class="nbullet"><span class="nbullet-dot"></span><p>Search and Rescue partnerships in development with San Bernardino County and other agencies</p></div>
+      <div class="nbullet"><span class="nbullet-dot"></span><p>All trail types supported: on-trail, off-trail, arena riding, open country</p></div>
+      <div class="nbullet" style="background:rgba(0,51,102,.18);border-color:rgba(182,146,114,.25);align-items:center;"><span class="nbullet-dot"></span><a href="#s11" class="btn btn-sand" style="padding:14px 24px;font-size:17px;"><span>Join the Community</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 08 HORSE CARE ════════ -->
+<section class="section care" id="s7" data-section="7">
+  <div class="care-inner">
+    <div class="care-layout">
+
+      <!-- LEFT: heading + copy + CTA (sticky) -->
+      <div class="care-left" data-f>
+        <span class="eyebrow" style="margin-bottom:18px;display:block;">Complete Horse Care</span>
+        <h2>The Journey <em>Most Riders Take</em></h2>
+        <div class="care-lead">
+          <p>Here's what happens after riders sign up for Equinex trail tracking and safety features: they discover it's a complete platform for managing every aspect of horse ownership.</p>
+          <p>Riders come for trail tracking and fall detection because that brings immediate peace of mind. Once they're in the app, they naturally explore what else is available. Before long, they're using Equinex for everything.</p>
+        </div>
+        <a href="#s11" class="btn btn-primary care-cta"><span>Explore All Features</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <!-- RIGHT: collapsible feature accordion -->
+      <div class="care-right" data-f>
+        <div class="care-acc">
+
+          <div class="care-acc-item open">
+            <button class="care-acc-trigger" onclick="toggleCareAcc(this)">
+              <span class="care-acc-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </span>
+              <span class="care-acc-text">
+                <span class="care-acc-tag">AI-Powered</span>
+                <span class="care-acc-title">AI-Powered Health Guidance</span>
+              </span>
+              <span class="care-acc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+            </button>
+            <div class="care-acc-body">
+              <p>Snap a photo of an injury or describe symptoms. Equinex analyzes the information with your horse's medical history and provides guidance. Avoid unnecessary vet costs for minor issues while gaining confidence to act immediately when a problem requires professional attention.</p>
+            </div>
+          </div>
+
+          <div class="care-acc-item">
+            <button class="care-acc-trigger" onclick="toggleCareAcc(this)">
+              <span class="care-acc-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </span>
+              <span class="care-acc-text">
+                <span class="care-acc-tag">Automated</span>
+                <span class="care-acc-title">Smart Care Reminders</span>
+              </span>
+              <span class="care-acc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+            </button>
+            <div class="care-acc-body">
+              <p>Never miss another appointment or deadline. Equinex tracks recurring care schedules and reaches out when action is needed. Deworming rotations, trimming and shoeing dates, vet appointments — all automatically managed so nothing falls through the cracks.</p>
+            </div>
+          </div>
+
+          <div class="care-acc-item">
+            <button class="care-acc-trigger" onclick="toggleCareAcc(this)">
+              <span class="care-acc-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+              </span>
+              <span class="care-acc-text">
+                <span class="care-acc-tag">Collaboration</span>
+                <span class="care-acc-title">Multilingual Team Collaboration</span>
+              </span>
+              <span class="care-acc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+            </button>
+            <div class="care-acc-body">
+              <p>Assign tasks and share feeding schedules with barn staff in their native language. Automatic translation eliminates miscommunication, leading to smoother operations and better care quality across multilingual teams.</p>
+            </div>
+          </div>
+
+          <div class="care-acc-item">
+            <button class="care-acc-trigger" onclick="toggleCareAcc(this)">
+              <span class="care-acc-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </span>
+              <span class="care-acc-text">
+                <span class="care-acc-tag">Records</span>
+                <span class="care-acc-title">Comprehensive Horse Profiles</span>
+              </span>
+              <span class="care-acc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+            </button>
+            <div class="care-acc-body">
+              <p>Medical history, vet records, care schedules, feeding instructions, and task assignments all in one place. Whether you're traveling or transitioning care, you'll have peace of mind knowing everything is documented and accessible to your team.</p>
+            </div>
+          </div>
+
+          <div class="care-acc-item">
+            <button class="care-acc-trigger" onclick="toggleCareAcc(this)">
+              <span class="care-acc-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+              </span>
+              <span class="care-acc-text">
+                <span class="care-acc-tag">Training</span>
+                <span class="care-acc-title">AI Ride Analysis</span>
+              </span>
+              <span class="care-acc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+            </button>
+            <div class="care-acc-body">
+              <p>Upload videos of your rides for AI-powered feedback on form and technique. Supplement your training program with insights that help you progress between coaching sessions.</p>
+            </div>
+          </div>
+
+          <div class="care-acc-item">
+            <button class="care-acc-trigger" onclick="toggleCareAcc(this)">
+              <span class="care-acc-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+              </span>
+              <span class="care-acc-text">
+                <span class="care-acc-tag">Condition</span>
+                <span class="care-acc-title">Body Condition Scoring</span>
+              </span>
+              <span class="care-acc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+            </button>
+            <div class="care-acc-body">
+              <p>Get height and weight estimations from photos. Track changes over time and receive nutrition and exercise recommendations based on your horse's condition.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 09 HOW IT WORKS ════════ -->
+<section class="section how" id="s8" data-section="8">
+  <div class="how-inner">
+    <div class="how-hdr" data-f><span class="eyebrow">How It Works</span><h2>Four Pillars of the <em>Complete Equestrian Platform</em></h2><p>Everything you need, organized into four clear actions that cover the full spectrum of riding life.</p></div>
+    <div class="steps" data-f>
+      <div class="step"><span class="step-num-abs">Step 01</span><span class="step-kw">TRACK</span><span class="step-label">Document Every Ride</span><h4>Start a ride and capture everything</h4><p>GPS tracking, photos and waypoints, and the option to share in real-time or afterward. Every trail becomes a documented adventure.</p></div>
+      <div class="step"><span class="step-num-abs">Step 02</span><span class="step-kw">PROTECT</span><span class="step-label">Ride With Confidence</span><h4>Fall detection monitors your ride</h4><p>If something happens and you can't respond, help is automatically notified with your location and complete ride details. Your family has peace of mind. You have protection.</p></div>
+      <div class="step"><span class="step-num-abs">Step 03</span><span class="step-kw">CONNECT</span><span class="step-label">Keep Everyone Informed</span><h4>Share rides and coordinate groups</h4><p>Give barn managers access to care schedules. Automatic translation ensures everyone stays aligned, regardless of language.</p></div>
+      <div class="step"><span class="step-num-abs">Step 04</span><span class="step-kw">MANAGE</span><span class="step-label">Complete Horse Care</span><h4>Add profiles and set up schedules</h4><p>Let Equinex handle reminders. AI-powered health guidance, ride analysis, and body condition tracking give you tools professional riders rely on.</p></div>
+    </div>
+    <div style="text-align:center;padding-top:48px;" data-f><a href="#s11" class="btn btn-sand"><span>See It in Action</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ════════ 10 ABOUT SERGE ════════ -->
+<section class="section serge" id="s9" data-section="9">
+  <div class="serge-glow"></div>
+  <div class="serge-inner">
+    <div data-f>
+      <div class="serge-portrait">
+        <img src="https://res.cloudinary.com/dcuswyfur/image/upload/v1780271837/image_LE_upscale_prime_zyjmre.jpg" alt="Serge Cohen" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;">
+        <div class="serge-name-plate"><div class="serge-pname">Serge Cohen</div><div class="serge-prole">Founder &amp; CTO, Equinex</div></div>
+      </div>
+    </div>
+    <div class="serge-right" data-f>
+      <span class="eyebrow" style="margin-bottom:18px;display:block;">About Serge Cohen</span>
+      <h2>Bridging Two Lifelong Pursuits <em>for Better Horse Care</em></h2>
+      <p>Serge Cohen believes technology should support good habits, not demand constant attention. His philosophy mirrors the principles of natural horsemanship: care should be consistent, thoughtful, and patient rather than forceful or reactive.</p>
+      <p>Whether he is training a mustang or caring for his 23-year companion Haflinger, Serge maintains that the goal of technology is to remove friction so owners can focus on the horse. He built Equinex to replace the "chalkboard and guesswork" of the past with modern, non-intrusive support. His ultimate mission is to return the joy of horsemanship by providing:</p>
+      <p class="serge-philosophy">"Aid when you need it. Lightness when you don't."</p>
+      <div class="serge-quote">
+        <q>The only real advance in horse care technology has been going from chalkboards to dry erase boards. Until now.</q>
+        <cite>— Serge Cohen</cite>
+      </div>
+      <a href="#s11" class="btn btn-outline-sand"><span>Read Serge's Full Story</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ PHOTO GALLERY STRIP ════════ -->
+<div class="gallery-strip" aria-label="Equinex photo gallery">
+  <div class="gallery-track">
+    <div class="gallery-item"><img src="https://res.cloudinary.com/dcuswyfur/image/upload/v1780272253/IMG_4452_LE_upscale_prime_anp0pd.jpg" alt="Equinex riders"></div>
+    <div class="gallery-item"><img src="https://res.cloudinary.com/dcuswyfur/image/upload/v1780272249/IMG_3472_LE_upscale_prime_japehs.jpg" alt="Equinex riders"></div>
+    <div class="gallery-item"><img src="https://res.cloudinary.com/dcuswyfur/image/upload/v1780272247/IMG_3792_LE_upscale_prime_mu8g2y.jpg" alt="Equinex riders"></div>
+    <div class="gallery-item"><img src="https://res.cloudinary.com/dcuswyfur/image/upload/v1780272235/0FD960EB-A279-4A22-8FFF-A4591E861980_LE_upscale_prime_jtcx11.jpg" alt="Equinex riders"></div>
+    <div class="gallery-item"><img src="https://res.cloudinary.com/dcuswyfur/image/upload/v1780272233/34AAB72F-1C27-4B67-AB47-BA8D4B20F459_LE_upscale_prime_fbswju.jpg" alt="Equinex riders"></div>
+    <div class="gallery-item"><img src="https://res.cloudinary.com/dcuswyfur/image/upload/v1780272232/1768238943508_image_LE_upscale_prime_bmozgu.jpg" alt="Equinex riders"></div>
+    <div class="gallery-item"><img src="https://res.cloudinary.com/dcuswyfur/image/upload/v1780272231/1768238969221_image_LE_upscale_prime_yqgr20.jpg" alt="Equinex riders"></div>
+    <!-- Duplicate set for seamless loop -->
+    <div class="gallery-item"><img src="https://res.cloudinary.com/dcuswyfur/image/upload/v1780272253/IMG_4452_LE_upscale_prime_anp0pd.jpg" alt="Equinex riders" aria-hidden="true"></div>
+    <div class="gallery-item"><img src="https://res.cloudinary.com/dcuswyfur/image/upload/v1780272249/IMG_3472_LE_upscale_prime_japehs.jpg" alt="Equinex riders" aria-hidden="true"></div>
+    <div class="gallery-item"><img src="https://res.cloudinary.com/dcuswyfur/image/upload/v1780272247/IMG_3792_LE_upscale_prime_mu8g2y.jpg" alt="Equinex riders" aria-hidden="true"></div>
+    <div class="gallery-item"><img src="https://res.cloudinary.com/dcuswyfur/image/upload/v1780272235/0FD960EB-A279-4A22-8FFF-A4591E861980_LE_upscale_prime_jtcx11.jpg" alt="Equinex riders" aria-hidden="true"></div>
+    <div class="gallery-item"><img src="https://res.cloudinary.com/dcuswyfur/image/upload/v1780272233/34AAB72F-1C27-4B67-AB47-BA8D4B20F459_LE_upscale_prime_fbswju.jpg" alt="Equinex riders" aria-hidden="true"></div>
+    <div class="gallery-item"><img src="https://res.cloudinary.com/dcuswyfur/image/upload/v1780272232/1768238943508_image_LE_upscale_prime_bmozgu.jpg" alt="Equinex riders" aria-hidden="true"></div>
+    <div class="gallery-item"><img src="https://res.cloudinary.com/dcuswyfur/image/upload/v1780272231/1768238969221_image_LE_upscale_prime_yqgr20.jpg" alt="Equinex riders" aria-hidden="true"></div>
+  </div>
+</div>
+<section class="section pricing" id="s10" data-section="10" style="background:var(--bg-light);margin-left:56px;padding:120px 0;">
+  <div class="pricing-inner" style="max-width:1380px;margin:0 auto;padding:0 64px;">
+
+    <!-- Header -->
+    <div class="pricing-hdr" data-f style="text-align:center;margin-bottom:20px;">
+      <span class="eyebrow" style="color:var(--sand-dark);">Pricing Plans</span>
+      <h2 style="font-size:clamp(44px,5vw,72px);color:var(--ink-dark);margin:18px 0;">Choose the Plan That <em style="color:var(--accent);font-style:normal;">Fits Your Needs</em></h2>
+    </div>
+    <p class="pricing-note" data-f style="text-align:center;font-family:'JetBrains Mono',monospace;font-size:17px;color:var(--ink-body);letter-spacing:.1em;margin-bottom:72px;line-height:1.9;">
+      Plans start at <strong style="color:var(--ink-dark);">$10 per month</strong> &nbsp;·&nbsp; Annual subscriptions from <strong style="color:var(--ink-dark);">$4.99 per month</strong><br>
+      <strong style="color:var(--accent);">14-day free trial</strong> &nbsp;·&nbsp; No credit card required
+    </p>
+
+    <!-- Plan cards -->
+    <div class="pkg-cards" data-f>
+
+      <!-- Monthly -->
+      <div class="pkg-card">
+        <div class="pkg-badge" style="background:var(--bg-light2);color:var(--ink-body);">Monthly</div>
+        <div class="pkg-price-wrap">
+          <span class="pkg-currency">$</span>
+          <span class="pkg-amount">10</span>
+          <span class="pkg-period">/mo</span>
+        </div>
+        <p class="pkg-desc">Full access to every feature. Pay month to month, cancel anytime.</p>
+        <a href="#s11" class="btn btn-outline-pkg"><span>Start Free Trial</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <!-- Annual — featured -->
+      <div class="pkg-card pkg-featured">
+        <div class="pkg-badge" style="background:var(--accent);color:#fff;">Best Value</div>
+        <div class="pkg-price-wrap">
+          <span class="pkg-currency">$</span>
+          <span class="pkg-amount">4<span style="font-size:60%;">.99</span></span>
+          <span class="pkg-period">/mo</span>
+        </div>
+        <p class="pkg-saved">Billed annually — save 50%</p>
+        <p class="pkg-desc">Everything in monthly, billed once a year. Best value for committed riders.</p>
+        <a href="#s11" class="btn btn-primary-pkg"><span>Start Free Trial</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <!-- Group / Pro -->
+      <div class="pkg-card">
+        <div class="pkg-badge" style="background:var(--sand-pale);color:var(--sand-dark);">Group / Pro</div>
+        <div class="pkg-price-wrap">
+          <span class="pkg-amount" style="font-size:52px;">Custom</span>
+        </div>
+        <p class="pkg-desc">For trail clubs, dude ranches, and outfitters. Volume pricing and priority support.</p>
+        <a href="#s11" class="btn btn-outline-pkg"><span>Contact Us</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+
+    </div>
+
+    <!-- All plans include label -->
+    <div class="pkg-features-hdr" data-f>
+      <div class="pkg-inc-rule"></div>
+      <span class="pkg-inc-label">Everything included in every plan</span>
+      <div class="pkg-inc-rule"></div>
+    </div>
+
+    <!-- Collapsible feature accordion -->
+    <div class="accordion accordion-2col" data-f id="features-accordion">
+
+      <div class="acc-item" data-cat="Safety">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </span>
+          <span class="acc-title">Fall Detection &amp; Emergency Alerts</span>
+          <span class="acc-sub">Automatic fall detection with SMS alerts to emergency contacts</span>
+          <span class="acc-chevron">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="acc-body">
+          <p>Equinex monitors your ride using your phone's accelerometer, gyroscope, barometer, and GPS. When a fall is detected, a local alarm sounds every 30 seconds — giving you 3–4 minutes to confirm you're okay. If you don't respond, an SMS is automatically sent to your emergency contacts with your exact location, full ride route, photos, and elevation data. No app required on the receiving end. Works even when your phone is in the saddlebag.</p>
+        </div>
+      </div>
+
+      <div class="acc-item" data-cat="Tracking">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+          </span>
+          <span class="acc-title">GPS Ride Tracking</span>
+          <span class="acc-sub">Real-time and post-ride route mapping with statistics</span>
+          <span class="acc-chevron">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="acc-body">
+          <p>Every ride is automatically mapped with GPS coordinates showing your complete path, elevation changes, distance covered, and time spent. View your route on a detailed map after the ride, or monitor it live from any device. Compare routes over time to track your progress, and export data for Search and Rescue teams when needed.</p>
+        </div>
+      </div>
+
+      <div class="acc-item" data-cat="Tracking">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <span class="acc-title">Photo &amp; Waypoint Geotagging</span>
+          <span class="acc-sub">Document rides with photos pinned to exact locations</span>
+          <span class="acc-chevron">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="acc-body">
+          <p>Take photos during your ride and they're automatically pinned to the exact GPS coordinates where you took them. Mark water crossings, hazards, gates, or scenic overlooks with custom waypoints. Anyone viewing your shared ride sees your photos and markers exactly where they belong on the trail map.</p>
+        </div>
+      </div>
+
+      <div class="acc-item" data-cat="Sharing">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+          </span>
+          <span class="acc-title">Real-Time Ride Sharing</span>
+          <span class="acc-sub">Send live ride links to family and friends</span>
+          <span class="acc-chevron">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="acc-body">
+          <p>Before you head out, send a link to your spouse, barn manager, or friend. They can watch your progress in real-time on any device — no app download needed. They see exactly where you are, which trail you're on, and that you're moving safely. Every ride also generates a unique shareable link you can send afterward.</p>
+        </div>
+      </div>
+
+      <div class="acc-item" data-cat="Groups">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 7a4 4 0 100 8 4 4 0 000-8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          </span>
+          <span class="acc-title">Group Ride Coordination</span>
+          <span class="acc-sub">Create and manage group rides with live participant tracking</span>
+          <span class="acc-chevron">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="acc-body">
+          <p>Create a group ride and invite participants. Everyone sees each other's real-time position on the map. If someone falls behind, gets separated, or has a fall, the entire group is alerted instantly with the rider's exact location. After the ride, photos and waypoints from every participant are merged onto a single shared map.</p>
+        </div>
+      </div>
+
+      <div class="acc-item" data-cat="AI">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </span>
+          <span class="acc-title">AI Ride Insights</span>
+          <span class="acc-sub">Post-ride analysis using your horse's complete profile</span>
+          <span class="acc-chevron">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="acc-body">
+          <p>After every ride, Equinex cross-references your route, speed, elevation, and performance data against your horse's complete health history and profile. The result is personalized care recommendations — not generic advice, but insights specific to your horse's age, condition, and recent activity.</p>
+        </div>
+      </div>
+
+      <div class="acc-item" data-cat="AI">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </span>
+          <span class="acc-title">AI Health Guidance</span>
+          <span class="acc-sub">Injury assessment and health answers based on your horse's history</span>
+          <span class="acc-chevron">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="acc-body">
+          <p>Snap a photo of an injury or describe symptoms in plain language. Equinex analyzes the situation against your horse's full medical history and provides intelligent guidance. Know when to call the vet and when to monitor at home — avoiding unnecessary costs while never missing something serious.</p>
+        </div>
+      </div>
+
+      <div class="acc-item" data-cat="Care">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </span>
+          <span class="acc-title">Smart Care Reminders</span>
+          <span class="acc-sub">Automated notifications for vet visits and recurring schedules</span>
+          <span class="acc-chevron">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="acc-body">
+          <p>Set up deworming rotations, trimming and shoeing schedules, vet appointments, and any recurring care task. Equinex tracks every deadline and sends reminders before action is needed — so nothing falls through the cracks, even during busy seasons or when managing multiple horses.</p>
+        </div>
+      </div>
+
+      <div class="acc-item" data-cat="Team">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          </span>
+          <span class="acc-title">Automatic Translation</span>
+          <span class="acc-sub">Seamless communication with multilingual barn teams</span>
+          <span class="acc-chevron">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="acc-body">
+          <p>Assign tasks and share feeding schedules with barn staff in their native language. Equinex automatically translates instructions, care notes, and reminders — eliminating the miscommunication that leads to missed treatments, wrong feed ratios, or skipped appointments across multilingual teams.</p>
+        </div>
+      </div>
+
+      <div class="acc-item" data-cat="Team">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </span>
+          <span class="acc-title">Team Collaboration</span>
+          <span class="acc-sub">Shared access for owners, barn managers, and caretakers</span>
+          <span class="acc-chevron">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="acc-body">
+          <p>Give your barn manager, vet, or caretaker the right level of access to your horse's profile, care schedules, and task lists. Everyone sees what they need to see — and nothing they don't. Whether you're traveling or transitioning care, the whole team stays aligned.</p>
+        </div>
+      </div>
+
+      <div class="acc-item" data-cat="AI">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+          </span>
+          <span class="acc-title">AI Ride Analysis</span>
+          <span class="acc-sub">Feedback to improve your riding technique</span>
+          <span class="acc-chevron">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="acc-body">
+          <p>Upload videos of your rides and receive AI-powered feedback on your form, position, and technique. Whether you're working on your seat, transitions, or jumping form, Equinex provides structured coaching insights that help you progress between sessions with your trainer.</p>
+        </div>
+      </div>
+
+      <div class="acc-item" data-cat="Care">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          </span>
+          <span class="acc-title">Body Condition Scoring</span>
+          <span class="acc-sub">Track your horse's weight and condition over time</span>
+          <span class="acc-chevron">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="acc-body">
+          <p>Get height and weight estimations from photos using AI body analysis. Track condition changes over weeks and months with a visual timeline. Receive nutrition and exercise recommendations tailored to your horse's current condition score and target goals — no scales or expensive equipment required.</p>
+        </div>
+      </div>
+
+    </div><!-- /accordion -->
+
+    <div style="text-align:center;margin-top:64px;" data-f>
+      <a href="#s11" class="btn btn-primary-pkg" style="font-size:17px;padding:20px 48px;">
+        <span>Start Your Free Trial — No Card Required</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════ 12 FREE TRIAL ════════ -->
+<section class="section trial" id="s11" data-section="11">
+  <div class="trial-inner">
+    <div class="trial-left" data-f>
+      <span class="eyebrow" style="margin-bottom:18px;display:block;">Free Trial</span>
+      <h2>Try Equinex Free <em>for 14 Days</em></h2>
+      <p>Experience the confidence that comes from riding with protection. No commitment. No credit card required. Cancel anytime.</p>
+      <p class="trial-detail">14-day free trial · No credit card required · Cancel anytime</p>
+      <div style="margin-top:36px;"><a href="#" class="btn btn-sand"><span>Start Your Free Trial</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div>
+    </div>
+    <div data-f>
+      <p class="eyebrow" style="margin-bottom:22px;">What You Get</p>
+      <ul class="trial-list">
+        <li>Complete ride tracking with GPS mapping and statistics</li>
+        <li>Fall detection with emergency contact alerts</li>
+        <li>Real-time ride sharing with family and friends</li>
+        <li>Photo geotagging and waypoint markers</li>
+        <li>Horse profile setup with medical history and care schedules</li>
+        <li>AI health guidance and ride analysis</li>
+        <li>Smart reminders for all care schedules</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 13 FINAL CTA ════════ -->
+<section class="section final" id="s12" data-section="12">
+  <!-- Video background -->
+  <div class="final-inner">
+    <span class="eyebrow" data-f style="display:block;margin-bottom:24px;color:rgba(255,255,255,.75);">Ride With Confidence</span>
+    <h2 class="display" data-f>Ride With Confidence.<em>Give Your Family Peace of Mind.</em></h2>
+    <p class="final-sub" data-f>Every rider knows that moment of hesitation before heading out alone. The mental checklist. The what-ifs. The awareness that if something goes wrong, help might not arrive in time.</p>
+    <p class="final-close" data-f>You focus on the ride. Equinex handles the rest.</p>
+    <div class="final-btns" data-f>
+      <a href="#s11" class="btn btn-sand"><span>Start Your Free Trial</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      <a href="#s10" class="btn btn-ghost-light">See Pricing Plans</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 14 FOOTER ════════ -->
+<footer class="footer" id="s12b" data-section="12">
+  <div class="footer-top">
+    <div data-f>
+      <div style="margin-bottom:16px;">
+      <img src="https://res.cloudinary.com/dcuswyfur/image/upload/v1780004879/ChatGPT_Image_29_May_2026_00_46_08_1_y8w4el.png" alt="Equinex" style="height:52px;width:auto;object-fit:contain;display:block;">
+    </div>
+      <div class="footer-tagline">"Aid when you need it. Lightness when you don't."</div>
+      <p class="footer-sub">Your companion for every trail, with the peace of mind your loved ones deserve.</p>
+      <div class="footer-socials">
+        <a href="#" title="Facebook">fb</a>
+        <a href="#" title="Instagram">ig</a>
+        <a href="#" title="LinkedIn">in</a>
+        <a href="#" title="Twitter/X">𝕏</a>
+        <a href="#" title="YouTube">yt</a>
+      </div>
+    </div>
+    <div class="footer-col" data-f>
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#s4">Features</a></li>
+        <li><a href="#s10">Pricing</a></li>
+        <li><a href="#s9">About Serge</a></li>
+        <li><a href="#s11">Free Trial</a></li>
+        <li><a href="#">Support</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col" data-f>
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="#">Email: [Email Placeholder]</a></li>
+        <li><a href="#">Phone: [Phone Number Placeholder]</a></li>
+        <li><a href="#">[City, State Placeholder]</a></li>
+      </ul>
+    </div>
+    <div class="footer-col" data-f>
+      <h5>Legal</h5>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Cookie Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Equinex. All rights reserved.</div>
+    <a href="https://katek-ai.com" target="_blank" rel="noopener" class="katek-credit">Created by KATEK AI</a>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Fade in on scroll
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('[data-f]').forEach((el,i)=>{
+  el.style.transitionDelay=`${(i%4)*90}ms`;io.observe(el);
+});
+window.addEventListener('load',()=>{
+  document.querySelectorAll('.hero [data-f]').forEach(el=>el.classList.add('in'));
+});
+// Nav scroll shadow
+const nav=document.getElementById('mainnav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>10);});
+// Care accordion
+function toggleCareAcc(btn) {
+  const item = btn.closest('.care-acc-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.care-acc-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// Fall steps accordion
+function toggleFallAcc(btn) {
+  const item = btn.closest('.fall-acc-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.fall-acc-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+  btn.setAttribute('aria-expanded', !isOpen);
+}
+
+// Accordion
+document.querySelectorAll('.acc-trigger').forEach(trigger => {
+  trigger.addEventListener('click', () => {
+    const item = trigger.closest('.acc-item');
+    const isOpen = item.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.acc-item.open').forEach(i => i.classList.remove('open'));
+    // Toggle clicked
+    if (!isOpen) item.classList.add('open');
+  });
+});
+const secs=document.querySelectorAll('[data-section]');
+const dots=document.querySelectorAll('.rail-dot');
+const sio=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      dots.forEach(d=>d.classList.remove('active'));
+      const a=document.querySelector(`.rail-dot[data-s="${e.target.dataset.section}"]`);
+      if(a)a.classList.add('active');
+    }
+  });
+},{threshold:.4});
+secs.forEach(s=>sio.observe(s));
+</script>
+</body>
+</html>
